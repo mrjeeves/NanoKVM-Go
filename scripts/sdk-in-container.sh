@@ -69,7 +69,7 @@ bash /recipes/scripts/install-image-app.sh "out/$project/objs/debian_rootfs" "$A
 make "p=$project" install
 # The vendor AXP target also generates the SD boot pack used by both raw
 # image formats.
-make "p=$project" axp
+make "p=$project" 'MAKE_EXT4FS=bash /recipes/scripts/sdk-make-ext4.sh' axp
 case "$IMAGE_FORMAT" in
   axp)
     shopt -s nullglob
