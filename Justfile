@@ -82,7 +82,7 @@ fetch version="latest":
 install device version="latest":
     bash scripts/app-artifacts.sh install {{quote(version)}} {{quote(device)}}
 
-[doc("Build and install the current Go app over SSH, or reuse an explicit package directory.")]
+[doc("Install the CEC KVM Go app over SSH using a local build or package directory.")]
 deploy device package-dir="":
     bash scripts/app-artifacts.sh deploy {{quote(device)}} {{quote(package-dir)}}
 
