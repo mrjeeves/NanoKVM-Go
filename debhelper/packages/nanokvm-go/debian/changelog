@@ -1,3 +1,11 @@
+nanokvm-go (0.1.0) unstable; urgency=medium
+
+  * First CEC KVM Go release, based on Sipeed NanoKVM-Go 0.2.7.
+  * Add AllMyStuff remote control, claiming, and support access.
+  * Bundle the CEC web console and use the fork's GitHub update channel.
+
+ -- Chris Paul <cpjeeves@gmail.com>  Tue, 01 Dec 2026 04:39:18 -0600
+
 nanokvm-go (0.2.7) unstable; urgency=medium
 
   * Support custom HTTP/HTTPS update servers with persistent settings and

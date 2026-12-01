@@ -1,6 +1,14 @@
 # Changelog
 
-Notable changes to NanoKVM-Go, with the newest version first.
+Notable changes to CEC KVM Go and its upstream NanoKVM-Go base.
+
+## CEC KVM Go 0.1.0 - 2026-12-01
+
+- First CEC KVM Go release, based on Sipeed NanoKVM-Go 0.2.7.
+- Use AllMyStuff to claim the Go and control the HDMI and USB target. Includes MyOwnMesh 0.3.21.
+- Open AllMyStuff settings from the CEC-branded console to manage claiming and support access.
+- Connect a new 5 GiB virtual disk by default when space allows. It includes the CEC drive icon and CEC Support launcher.
+- Use the CEC GitHub release channel for signed application updates.
 
 ## 0.2.7 - 2026-11-05
 

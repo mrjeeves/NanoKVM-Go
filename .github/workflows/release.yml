@@ -3,14 +3,12 @@ run-name: Release ${{ inputs.tag }}${{ inputs.publish_cdn && ' and publish to th
 
 # Builds an existing X.Y.Z tag with the full CI pipeline, signs the bundle with
 # the CI update key in the `release` environment and attaches it to a draft
-# GitHub release. With `publish_cdn` checked, publish-cdn.yml then uploads it
-# to the CDN channel and makes the release public; otherwise run Publish to CDN
-# with the tag later. Leave it unchecked until the v2 bridge release, which is
-# root-signed, has been published by hand.
+# GitHub release. Review the signed assets and publish the draft for CEC's
+# GitHub update channel. An optional CDN publication uses publish-cdn.yml.
 #
 # Repository setup this workflow relies on:
-# - Environment `release`: required reviewers, deployments limited to the
-#   main branch, secret NANOKVM_CI_SIGNING_KEY (Ed25519 PEM).
+# - Environment `release`: deployments limited to the main branch and the
+#   NANOKVM_CI_SIGNING_KEY secret (Ed25519 PEM).
 # - A tag ruleset that restricts who may create or move X.Y.Z tags; see
 #   create-tag.yml for the bypass it needs.
 

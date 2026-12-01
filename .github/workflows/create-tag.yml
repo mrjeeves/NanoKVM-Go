@@ -1,4 +1,5 @@
 name: Create Tag
+run-name: Create release tag ${{ inputs.tag }}
 
 # Tags a tested commit of main as release X.Y.Z and, with `release` checked,
 # starts Release on the new tag. A tag created with GITHUB_TOKEN starts no
