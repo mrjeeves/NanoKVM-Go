@@ -63,9 +63,11 @@ fi
 cd /sdk/build
 make "p=$project" all "-j$BUILD_JOBS"
 make "p=$project" install
+# The vendor AXP target also generates the SD boot pack used by both raw
+# image formats.
+make "p=$project" axp
 case "$IMAGE_FORMAT" in
   axp)
-    make "p=$project" axp
     shopt -s nullglob
     images=(out/"$project"*.axp)
     if (( ${#images[@]} == 0 )); then echo "AXP output missing" >&2; exit 1; fi
@@ -75,7 +77,6 @@ case "$IMAGE_FORMAT" in
     done
     ;;
   recovery|sd)
-    make "p=$project" image
     image="out/${project}_$IMAGE_FORMAT.img"
     args=()
     [[ "$IMAGE_FORMAT" == recovery ]] && args+=(--update)
