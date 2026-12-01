@@ -34,15 +34,17 @@ func web(r *gin.Engine) {
 	})
 }
 
-// webCacheControl keeps the entry document revalidating while allowing the
-// content-hashed assets to be cached. Without this, browsers can keep serving
-// an old index.html and its old locale chunks after a Web redeploy.
+// Debian packages can preserve the same file timestamps across different builds.
+// Always send the current entry document and metadata, including to browsers
+// still revalidating a copy cached by an earlier build.
 func webCacheControl() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		path := c.Request.URL.Path
 		switch {
-		case path == "/" || strings.HasSuffix(path, ".html"):
-			c.Header("Cache-Control", "no-cache, must-revalidate")
+		case path == "/" || strings.HasSuffix(path, ".html") || path == "/manifest.webmanifest" || path == "/cec-kvm.ico":
+			c.Header("Cache-Control", "no-store")
+			c.Request.Header.Del("If-Modified-Since")
+			c.Request.Header.Del("If-None-Match")
 		case strings.HasPrefix(path, "/assets/"):
 			c.Header("Cache-Control", "public, max-age=31536000, immutable")
 		}
