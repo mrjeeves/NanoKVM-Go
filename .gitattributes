@@ -1,2 +1,4 @@
 # Patches carry upstream context lines verbatim; whitespace in them is not ours to fix.
 *.patch -whitespace
+Justfile text eol=lf
+scripts/*.sh text eol=lf

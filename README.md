@@ -2,6 +2,9 @@
 
 English | [中文](README.zh.md)
 
+For the fork's local build, packaging, and device install commands, see
+[Building NanoKVM Go](docs/BUILDING-GO.md).
+
 <div align="center">
   <br>
   <img src="https://wiki.sipeed.com/hardware/assets/NanoKVM/go/introduction/nanokvm-go-hero.webp" alt="NanoKVM Go held in the palm of a hand" style="margin: 20px 0;">
