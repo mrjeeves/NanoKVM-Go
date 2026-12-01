@@ -2,3 +2,6 @@
 *.patch -whitespace
 Justfile text eol=lf
 scripts/*.sh text eol=lf
+debhelper/packages/*/debian/rules text eol=lf
+debhelper/packages/*/debian/*.service text eol=lf
+debhelper/packages/*/debian/*.install text eol=lf

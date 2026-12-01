@@ -12,6 +12,7 @@ exec 9>.cache/app-build.lock
 flock -n 9 || { echo "Another app build is using this checkout" >&2; exit 1; }
 if [[ "$mode" == package ]]; then
   git submodule update --init --recursive
+  bash scripts/build-myownmesh.sh
 fi
 
 tag=$(python3 ci/scripts/armv7_image_tag.py)

@@ -66,7 +66,11 @@ build-web:
 sdk-rev:
     @cat .sdk-rev
 
-[doc("Show the MyOwnMesh version shared with the regular and Pro repos.")]
+[doc("Stage the pinned static ARMv7 MyOwnMesh daemon.")]
+daemon:
+    bash scripts/build-myownmesh.sh
+
+[doc("Show the bundled MyOwnMesh version.")]
 daemon-rev:
     @cat .myownmesh-rev
 

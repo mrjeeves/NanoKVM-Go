@@ -60,6 +60,15 @@ if [[ ! -s debian_rootfs_base.tar.gz ]]; then
   mv .debian_rootfs_base.tar.gz.part debian_rootfs_base.tar.gz
 fi
 
+# Use the SDK's Debian overlay so AXDL, USB update, and SD images all start
+# the same daemon that the kvmcomm package installs.
+install -Dm0755 /recipes/build/myownmesh rootfs_overlay/usr/bin/myownmesh
+install -Dm0644 /recipes/debhelper/packages/kvmcomm/debian/myownmesh.service \
+  rootfs_overlay/usr/lib/systemd/system/myownmesh.service
+mkdir -p rootfs_overlay/etc/systemd/system/multi-user.target.wants
+ln -sfn /usr/lib/systemd/system/myownmesh.service \
+  rootfs_overlay/etc/systemd/system/multi-user.target.wants/myownmesh.service
+
 cd /sdk/build
 make "p=$project" all "-j$BUILD_JOBS"
 make "p=$project" install
@@ -85,7 +94,8 @@ case "$IMAGE_FORMAT" in
 esac
 
 test -s "$image"
-artifact="nanokvm-go-${SDK_REVISION:0:12}-$IMAGE_FORMAT.${image##*.}"
+mesh_rev=$(cat /recipes/build/myownmesh.rev)
+artifact="nanokvm-go-${SDK_REVISION:0:12}-mesh-$mesh_rev-$IMAGE_FORMAT.${image##*.}"
 install -m 0644 "$image" "/output/$artifact"
 git submodule status --recursive > "/output/$artifact.submodules"
 cd /output

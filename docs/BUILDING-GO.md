@@ -2,8 +2,8 @@
 
 Use an x86-64 Linux Docker host with ARM user emulation and loop device
 support. On Windows, run the commands in WSL 2 with a clone on the Linux
-filesystem. Install `just`, Git, Python 3, Docker, and `flock` (from
-util-linux) before starting.
+filesystem. Install `just`, Git, Python 3, Docker, curl, binutils, and
+`flock` (from util-linux) before starting.
 Clone with `--recurse-submodules` so packaging and its tests can use the
 recorded Apps checkout.
 
@@ -54,6 +54,16 @@ existing GitHub signing workflow and its configured signing environment.
 Local builds leave the unsigned update bundle in `build/update/`.
 Use Go 1.26.5 and the Linux checkout to run `just check`.
 
-`just daemon-rev` reports the shared MyOwnMesh pin. Go uses 32-bit ARMv7.
-The pinned MyOwnMesh release has no ARMv7 daemon asset, so the Go system
-and app builds ship the upstream networking stack.
+## MyOwnMesh
+
+`just daemon` stages the ARMv7 hard-float daemon from `.myownmesh-rev`.
+It verifies the release archive's checksum when available. When that
+tag predates ARMv7 release assets, it cross-builds the same source tag
+with the pinned Rust and Zig toolchain. The system image and the
+`kvmcomm` package both include `myownmesh.service` and enable it at boot.
+
+The daemon stores its identity and mesh configuration in
+`/var/lib/myownmesh` and uses the Unix socket in that directory. The
+appliance package controls its version. Run
+`MYOWNMESH_HOME=/var/lib/myownmesh myownmesh ctl status` on the device to
+check the local daemon.

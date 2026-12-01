@@ -326,6 +326,8 @@ jobs:
           fi
       - run: docker logout ghcr.io
         if: always()
+      - name: Stage the pinned MyOwnMesh daemon
+        run: bash scripts/build-myownmesh.sh
       - name: Build ARMv7 packages (unsigned)
         env:
           IMAGE: ${{ steps.build-image.outputs.run }}

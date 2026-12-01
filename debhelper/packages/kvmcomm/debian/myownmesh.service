@@ -1,0 +1,24 @@
+[Unit]
+Description=MyOwnMesh daemon for NanoKVM Go
+Wants=network-online.target
+After=network-online.target time-sync.target chrony.service
+Before=nanokvm-go.service
+
+[Service]
+Type=simple
+StateDirectory=myownmesh
+StateDirectoryMode=0700
+Environment=MYOWNMESH_HOME=/var/lib/myownmesh
+Environment=MYOWNMESH_AUTOUPDATE=0
+Environment=MYOWNMESH_MEDIA_LANES=1
+ExecStart=/usr/bin/myownmesh serve
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=5
+KillMode=mixed
+SyslogIdentifier=myownmesh
+LogRateLimitIntervalSec=5min
+LogRateLimitBurst=100
+
+[Install]
+WantedBy=multi-user.target
