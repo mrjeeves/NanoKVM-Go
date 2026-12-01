@@ -264,14 +264,14 @@ test('uses one browser-independent iPhone sharing guide', () => {
   assert.doesNotMatch(platformSource, /IPhoneBrowser|isChromeIOS|getIPhoneBrowser/);
 });
 
-test('ships standalone manifest and keeps the existing favicon without adding a home-screen icon', () => {
+test('ships the standalone manifest and CEC favicon without an explicit home-screen icon', () => {
   const manifest = JSON.parse(
     fs.readFileSync(path.join(webRoot, 'public/manifest.webmanifest'), 'utf8')
   );
   const html = fs.readFileSync(path.join(webRoot, 'index.html'), 'utf8');
 
-  assert.equal(manifest.name, 'NanoKVM');
-  assert.equal(manifest.short_name, 'NanoKVM');
+  assert.equal(manifest.name, 'CEC KVM Go');
+  assert.equal(manifest.short_name, 'CEC KVM Go');
   assert.equal(manifest.start_url, '/');
   assert.equal(manifest.scope, '/');
   assert.equal(manifest.display, 'standalone');
@@ -281,9 +281,9 @@ test('ships standalone manifest and keeps the existing favicon without adding a 
 
   assert.match(html, /<link rel="manifest" href="\/manifest\.webmanifest" \/>/);
   assert.doesNotMatch(html, /apple-touch-icon/);
-  assert.match(html, /<link rel="icon" type="image\/x-icon" href="\/sipeed\.ico" \/>/);
+  assert.match(html, /<link rel="icon" type="image\/png" href="\/cec-logo\.png" \/>/);
   assert.match(html, /<meta name="apple-mobile-web-app-capable" content="yes" \/>/);
   assert.match(html, /<meta name="apple-mobile-web-app-status-bar-style" content="black" \/>/);
   assert.match(html, /<meta name="theme-color" content="#000000" \/>/);
-  assert.equal(fs.existsSync(path.join(webRoot, 'public/sipeed.ico')), true);
+  assert.equal(fs.existsSync(path.join(webRoot, 'public/cec-logo.png')), true);
 });
