@@ -25,6 +25,7 @@ const (
 	virtualNetworkFlag = "/sys/kernel/config/usb_gadget/g0/configs/c.1/ncm.usb0"
 
 	virtualDisk         = "/boot/usb.disk1"
+	virtualDiskOptOut   = "/boot/usb.disk1.off"
 	virtualDiskFunction = "/sys/kernel/config/usb_gadget/g0/functions/mass_storage.disk1"
 	virtualDiskFlag     = virtualDiskFunction + "/lun.0/file"
 	mountedImageFlag    = "/sys/kernel/config/usb_gadget/g0/functions/mass_storage.disk0/lun.0/file"
@@ -377,7 +378,7 @@ func getDiskCommands(sizeMiB int64) ([]string, error) {
 		if err := ensureSdCardImageExists(sizeMiB); err != nil {
 			return nil, err
 		}
-		cmd = append(cmd, "touch "+virtualDisk)
+		cmd = append(cmd, "touch "+virtualDisk, "rm -f "+virtualDiskOptOut)
 	}
 
 	cmd = append(cmd, scriptUsbDev+" restart")
@@ -465,6 +466,9 @@ func executeVirtualDiskImageManager(args ...string) error {
 }
 
 func removeVirtualDiskMarkerFile() error {
+	if err := os.WriteFile(virtualDiskOptOut, nil, 0o644); err != nil {
+		return err
+	}
 	err := os.Remove(virtualDisk)
 	if errors.Is(err, os.ErrNotExist) {
 		return nil

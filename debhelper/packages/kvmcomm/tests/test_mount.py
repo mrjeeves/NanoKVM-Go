@@ -72,6 +72,54 @@ class RunTests(unittest.TestCase):
 
 
 class ImageTests(unittest.TestCase):
+    def test_provision_default_publishes_formatted_image_and_preserves_existing_data(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            data = root / "data"
+            data.mkdir()
+            image = root / "exfat.img"
+            marker = root / "usb.disk1"
+            file = data / "existing.iso"
+            file.write_bytes(b"keep")
+            assets = root / "starter-files"
+            assets.mkdir()
+            for name in mount.starter_files:
+                (assets / name).write_bytes(name.encode())
+
+            def format_image(img_file, size_mb, label):
+                self.assertEqual(size_mb, mount.min_image_size_mb)
+                self.assertEqual(label, "CEC KVM")
+                Path(img_file).write_bytes(b"exfat")
+
+            def mount_command(command):
+                if command[0] == "umount":
+                    for name in mount.starter_files:
+                        self.assertEqual((Path(command[-1]) / name).read_bytes(), name.encode())
+                return 0
+
+            with (
+                mock.patch.object(mount, "data_mount_path", str(data)),
+                mock.patch.object(mount, "data_image_path", str(image)),
+                mock.patch.object(mount, "shared_disk_marker", str(marker)),
+                mock.patch.object(mount, "starter_files_dir", str(assets)),
+                mock.patch.object(mount, "require_storage_detached"),
+                mock.patch.object(mount, "validate_image_size_mb"),
+                mock.patch.object(mount, "create_exfat_image", side_effect=format_image) as create,
+                mock.patch.object(mount, "run", side_effect=mount_command) as run,
+            ):
+                with self.assertRaisesRegex(RuntimeError, "existing .* files"):
+                    mount.provision_default_disk()
+                self.assertEqual(file.read_bytes(), b"keep")
+                self.assertFalse(image.exists())
+                self.assertFalse(marker.exists())
+
+                file.unlink()
+                mount.provision_default_disk()
+                self.assertEqual(image.read_bytes(), b"exfat")
+                self.assertTrue(marker.exists())
+                create.assert_called_once()
+                self.assertEqual([call.args[0][0] for call in run.call_args_list], ["mount", "umount"])
+
     def test_create_image_formats_literal_path(self):
         image = "/tmp/image with spaces;$(touch nope).img"
         opened = mock.mock_open()
@@ -217,7 +265,7 @@ class MountAndCliTests(unittest.TestCase):
         image = "/tmp/image with spaces;$(touch nope).img"
         with (
             mock.patch.object(mount.os.path, "exists", return_value=False),
-            mock.patch.object(mount, "create_exfat_image") as create,
+            mock.patch.object(mount, "create_shared_disk_image") as create,
             mock.patch.object(mount, "clear_data_directory") as clear,
             mock.patch.object(mount, "manage_data_mount") as manage,
             mock.patch.object(mount, "validate_image_size_mb"),
@@ -225,7 +273,7 @@ class MountAndCliTests(unittest.TestCase):
         ):
             self.run_cli("start", "--size", "64", "--file", image)
 
-        create.assert_called_once_with(img_file=image, size_mb=64)
+        create.assert_called_once_with(os.path.abspath(image), 64)
         clear.assert_called_once_with()
         manage.assert_called_once_with("enable")
         restore.assert_called_once_with()

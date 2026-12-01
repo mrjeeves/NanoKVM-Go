@@ -5,3 +5,6 @@ scripts/*.sh text eol=lf
 debhelper/packages/*/debian/rules text eol=lf
 debhelper/packages/*/debian/*.service text eol=lf
 debhelper/packages/*/debian/*.install text eol=lf
+debhelper/packages/kvmcomm/rootfs/kvmcomm/usbdisk/*.inf text eol=crlf
+debhelper/packages/kvmcomm/rootfs/kvmcomm/usbdisk/*.cmd text eol=crlf
+debhelper/packages/kvmcomm/rootfs/kvmcomm/usbdisk/*.ps1 text eol=crlf

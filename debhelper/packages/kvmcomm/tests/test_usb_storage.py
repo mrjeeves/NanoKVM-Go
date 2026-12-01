@@ -22,6 +22,9 @@ class USBStorageTests(unittest.TestCase):
         self.manager.write_text(
             '#!/bin/sh\nprintf "%s\\n" "$1" >> "$STORAGE_TEST_LOG"\n'
             'if [ "$STORAGE_TEST_EXIT" != 0 ]; then echo "storage mount failed" >&2; fi\n'
+            'if [ "$STORAGE_TEST_EXIT" = 0 ] && [ "$1" = provision-default ]; then\n'
+            '    touch "$STORAGE_TEST_ROOT/exfat.img" "$STORAGE_TEST_ROOT/boot/usb.disk1"\n'
+            'fi\n'
             'exit "$STORAGE_TEST_EXIT"\n'
         )
         self.manager.chmod(0o700)
@@ -33,7 +36,12 @@ class USBStorageTests(unittest.TestCase):
         self.functions, self.dispatch = source.rsplit("lock_storage || exit 1", 1)
 
     def run_shell(self, code, *arguments, storage_exit=0):
-        env = dict(os.environ, STORAGE_TEST_LOG=str(self.log), STORAGE_TEST_EXIT=str(storage_exit))
+        env = dict(
+            os.environ,
+            STORAGE_TEST_LOG=str(self.log),
+            STORAGE_TEST_EXIT=str(storage_exit),
+            STORAGE_TEST_ROOT=str(self.root),
+        )
         return subprocess.run(["bash", "-c", code, "storage-test", *arguments], env=env, capture_output=True, text=True)
 
     def events(self):
@@ -49,6 +57,26 @@ class USBStorageTests(unittest.TestCase):
         result = self.run_shell(self.functions + "\nprepare_storage\n")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.events(), ["readonly", "local"])
+
+    def test_first_start_attaches_default_and_preserves_an_explicit_off(self):
+        code = self.functions + "\nprepare_storage\n"
+        for marker in ("usb.disk0", "usb.disk1.off"):
+            preference = self.root / "boot" / marker
+            preference.touch()
+            result = self.run_shell(code)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertFalse((self.root / "exfat.img").exists())
+            preference.unlink()
+
+        result = self.run_shell(code)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.events(), ["local", "local", "provision-default", "readonly"])
+
+        (self.root / "boot/usb.disk1").unlink()
+        result = self.run_shell(code)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.events()[-1], "local")
+        self.assertEqual(self.events().count("provision-default"), 1)
 
     def gadget_fixture(self):
         gadget_root = self.root / "sys/kernel/config/usb_gadget"

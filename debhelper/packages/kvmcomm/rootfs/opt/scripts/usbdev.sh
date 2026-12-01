@@ -12,6 +12,9 @@ lock_storage() {
 }
 
 prepare_storage() {
+    if [ ! -e /boot/usb.disk0 ] && [ ! -e /boot/usb.disk1.off ] && [ ! -e /exfat.img ]; then
+        /kvmcomm/scripts/mount.py provision-default || return 1
+    fi
     if [ ! -e /boot/usb.disk0 ] && [ -e /boot/usb.disk1 ] && [ -e /exfat.img ]; then
         /kvmcomm/scripts/mount.py readonly
     else

@@ -42,6 +42,13 @@ fi
 if [[ "$core_changed" == true ]] || ! systemctl is-active --quiet kvmcomm.service; then
   systemctl restart kvmcomm.service
 fi
+# Apply the first-use disk default on deploy. Leave existing USB settings and
+# media alone, including a device that is temporarily in HID-only mode.
+if [[ "$core_changed" == true && ! -e /exfat.img && ! -e /boot/usb.disk0 &&
+      ! -e /boot/usb.disk1.off && ! -e /dev/shm/tmp/hid_only ]] &&
+   systemctl is-active --quiet usbdev.service; then
+  systemctl reload usbdev.service
+fi
 systemctl restart nanokvm-go.service
 
 runtime=/var/lib/nanokvm-runtime/kvmapp/server

@@ -33,6 +33,12 @@ both mounting controls display the attached image's actual access mode.
 The legacy image API retains its existing `readOnly` parameter. `disk1`
 serves `/exfat.img`, making the local `/data` mount read-only. Ejecting in
 the storage page leaves the LUN empty and freshly mounts `/data` writable.
+On an unconfigured Go, the USB service creates and connects a 5 GiB virtual
+disk when there is enough space to keep 5 GiB free for the system. New disks
+carry the CEC KVM label and icon and the Windows CEC Support launcher used by
+the regular and Pro models. Turning the disk off preserves the image. Removing
+the disk in Settings opts out of automatic provisioning until it is enabled
+again or the device is reset.
 The disk1 preference is retained for the next explicit mount or USB rebuild.
 After the target machine ejects the shared disk, opening or polling storage
 automatically returns local ownership under the storage lock. A write request
