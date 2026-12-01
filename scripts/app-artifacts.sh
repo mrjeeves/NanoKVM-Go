@@ -42,7 +42,13 @@ deploy_packages() (
   payload=$(mktemp -d)
   trap 'rm -f -- "$payload/SHA256SUMS"; rmdir -- "$payload"' EXIT
   (cd "$package_dir" && sha256sum "$core" "$app") > "$payload/SHA256SUMS"
-  remote=$(ssh -- "$device" 'mktemp -d /var/tmp/nanokvm-go.XXXXXXXX')
+  remote=$(ssh -- "$device" '
+    if [ "$(dpkg --print-architecture)" != armhf ]; then
+      echo "Expected the Debian armhf system on a NanoKVM Go" >&2
+      exit 1
+    fi
+    mktemp -d /var/tmp/nanokvm-go.XXXXXXXX
+  ')
   [[ "$remote" =~ ^/var/tmp/nanokvm-go\.[a-zA-Z0-9]+$ ]] || { echo "Unexpected remote staging path" >&2; return 1; }
   scp -- "$package_dir/$core" "$package_dir/$app" scripts/install-app-on-device.sh "$payload/SHA256SUMS" "$device:$remote/"
   unit="nanokvm-go-deploy-${remote##*.}.service"

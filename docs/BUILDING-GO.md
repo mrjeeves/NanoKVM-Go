@@ -49,9 +49,19 @@ the web UI, and the `kvmcomm` and `nanokvm-go` Debian packages under `build/`.
 Use `just deploy user@device` for a different account with sudo, or pass an
 explicit package directory to reuse a pair you already built. Use
 `just install user@device VERSION` to fetch and verify a published pair.
-The installer configures both packages before restarting services and verifies
-that the running KVM server uses the installed web bundle. `just verify device`
-reports the installed versions and service status.
+
+On a factory Sipeed Go, finish the device’s first boot and connect it to your
+network before deploying. Use its Wi-Fi IP for SSH if available because setting
+up the virtual disk briefly reconnects USB. The installer replaces the factory
+app packages in place and enables the CEC web app and MyOwnMesh. A factory
+device with default update settings uses the CEC stable channel after the
+conversion.
+
+The installer verifies the update keyring and the running KVM server’s web
+bundle. When the device has no disk image or saved USB storage preference, it
+creates and attaches the CEC KVM virtual disk with its starter files. An
+existing disk image, ISO mode, or disk opt-out keeps its current settings.
+`just verify device` reports the installed versions and service status.
 
 For a signed app release, prepare matching Debian changelog versions and run
 `just release VERSION` after the commit passes CI on main. This uses the
