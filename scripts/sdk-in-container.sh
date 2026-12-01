@@ -50,8 +50,14 @@ if [[ ! -s debian_rootfs_base.tar.gz ]]; then
   fi
   update-binfmts --enable qemu-arm
   grep -qx enabled /proc/sys/fs/binfmt_misc/qemu-arm
+  # The vendor script chowns its archive to the working directory's named
+  # owner. Build in a container-owned directory even when /sdk is a bind mount.
+  rootfs_work=$(mktemp -d)
+  cp ch-mount.sh "$rootfs_work/"
   TARGET_ARCH=armhf DEBIAN_RELEASE=trixie DEBIAN_MIRROR=https://deb.debian.org/debian \
-    bash ./mk_debian_base.sh .
+    bash ./mk_debian_base.sh "$rootfs_work"
+  mv "$rootfs_work/debian_rootfs_base.tar.gz" .debian_rootfs_base.tar.gz.part
+  mv .debian_rootfs_base.tar.gz.part debian_rootfs_base.tar.gz
 fi
 
 cd /sdk/build
