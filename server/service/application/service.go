@@ -14,15 +14,11 @@ type Service struct {
 }
 
 const (
-	// StableURL and PreviewURL are the v2 update channels. Every bundle under
-	// them is signed by a key that only v2-aware releases pin, so releases that
-	// predate the move keep polling the frozen legacy channel below and reach
-	// v2 by installing the root-signed bridge release published there.
-	StableURL  = "https://cdn.sipeed.com/nanokvm-go/v2"
-	PreviewURL = "https://cdn.sipeed.com/nanokvm-go/v2/preview"
-	// LegacyBaseURL is the pre-v2 channel root. Its update manifests are frozen
-	// on the bridge release; it still hosts the server feature manifest, which
-	// devices on both sides of the move share.
+	// GitHub releases publish latest.json alongside the signed app bundle.
+	// Preview uses a separate release so test builds never affect stable.
+	StableURL  = "https://github.com/mrjeeves/NanoKVM-Go/releases/latest/download"
+	PreviewURL = "https://github.com/mrjeeves/NanoKVM-Go/releases/download/preview"
+	// Sipeed still publishes the hardware feature manifest here.
 	LegacyBaseURL = "https://cdn.sipeed.com/nanokvm-go"
 
 	AppDir                    = "/kvmapp"

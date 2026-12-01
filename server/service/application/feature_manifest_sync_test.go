@@ -117,8 +117,7 @@ func (counter *featureManifestRequestCounter) count() int {
 	return counter.requests
 }
 
-// TestServerFeatureManifestStaysOnLegacyRoot pins the manifest to the pre-v2
-// channel root: devices on both sides of the v2 move must read one copy.
+// The hardware feature manifest still comes from Sipeed.
 func TestServerFeatureManifestStaysOnLegacyRoot(t *testing.T) {
 	got, err := serverFeatureManifestURL(proto.ApplicationRegionCN)
 	if err != nil {
@@ -126,9 +125,6 @@ func TestServerFeatureManifestStaysOnLegacyRoot(t *testing.T) {
 	}
 	if want := "https://cdn.sipeed.com/nanokvm-go/config/cn/features.json"; got != want {
 		t.Fatalf("serverFeatureManifestURL(cn) = %q, want %q", got, want)
-	}
-	if !strings.HasPrefix(StableURL, LegacyBaseURL+"/v2") || !strings.HasPrefix(PreviewURL, StableURL+"/") {
-		t.Fatalf("update channels %q, %q must live under %q/v2", StableURL, PreviewURL, LegacyBaseURL)
 	}
 }
 

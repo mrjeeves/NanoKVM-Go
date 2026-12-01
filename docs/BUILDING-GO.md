@@ -12,9 +12,8 @@ just setup-go
 just build
 ```
 
-`just build` builds the Sipeed USB-mode root filesystem update and then the
-Go application.
-Use the individual recipes to build either one separately.
+`just build` builds both ARMv7 application packages and installs them into
+the USB-mode root filesystem update. Use `just build-app` for packages only.
 
 ## System image
 
@@ -25,6 +24,8 @@ Use the individual recipes to build either one separately.
 | `just build-image sd` | `*-sd.img` | Full SD boot card |
 
 Images, SHA-256 checksums, and SDK submodule revisions go in `dist/system/`.
+Both applications and the MyOwnMesh service are installed in every image.
+Use `just build-image axp build` to reuse packages built from the same checkout.
 The builder uses the Go AX620Q project and Debian trixie armhf rootfs.
 `.sdk-rev` pins the source and its kernel and media submodules.
 `.sdk-toolchain-sha256` verifies the GCC 10 archive before the compiler runs.
@@ -52,6 +53,12 @@ For a signed app release, prepare matching Debian changelog versions and run
 `just release VERSION` after the commit passes CI on main. This uses the
 existing GitHub signing workflow and its configured signing environment.
 Local builds leave the unsigned update bundle in `build/update/`.
+The default online update source is the fork's latest stable GitHub release.
+Keep `latest.json` and its signed archive on the same release. A signed preview
+can be published as a prerelease tagged `preview` with the same two assets.
+The existing unsigned `nightly` release is for offline testing. Configure the
+`release` environment with `NANOKVM_CI_SIGNING_KEY` and pin its matching public
+key in `support/keys/nanokvm-go-ci.pub.pem` before publishing CEC updates.
 Use Go 1.26.5 and the Linux checkout to run `just check`.
 
 ## MyOwnMesh
@@ -67,3 +74,7 @@ The daemon stores its identity and mesh configuration in
 appliance package controls its version. Run
 `MYOWNMESH_HOME=/var/lib/myownmesh myownmesh ctl status` on the device to
 check the local daemon.
+
+In AllMyStuff, look for **CEC KVM Go (hostname)** under **Ready to claim**.
+The web app's **AllMyStuff** settings tab shows ownership, mesh status, and
+support requests. Public claiming is off by default.

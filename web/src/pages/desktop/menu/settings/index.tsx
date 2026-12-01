@@ -15,6 +15,7 @@ import {
   SettingsIcon,
   SmartphoneIcon,
   UserRoundIcon,
+  WaypointsIcon,
   XIcon
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -41,6 +42,7 @@ import { AI } from './ai';
 import { Appearance } from './appearance';
 import { Apps } from './apps';
 import { Device } from './device';
+import { Mesh } from './mesh';
 import { RemoteNetwork } from './remote-network';
 import { Screen } from './screen';
 import { Update } from './update';
@@ -71,6 +73,7 @@ export const Settings = ({ tooltipPlacement = 'bottom' }: SettingsProps) => {
     { id: 'appearance', icon: <PaletteIcon size={16} />, component: <Appearance /> },
     { id: 'screen', icon: <MonitorIcon size={16} />, component: <Screen /> },
     { id: 'device', icon: <SmartphoneIcon size={16} />, component: <Device /> },
+    { id: 'mesh', icon: <WaypointsIcon size={16} />, component: <Mesh /> },
     { id: 'ai', icon: <BotIcon size={16} />, component: <AI /> },
     { id: 'apps', icon: <PackageIcon size={16} />, component: <Apps /> },
     {

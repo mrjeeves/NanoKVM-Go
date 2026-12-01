@@ -4,6 +4,7 @@ import { useAtom } from 'jotai';
 import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/vm.ts';
+import { PRODUCT_NAME } from '@/lib/product.ts';
 import { webTitleAtom } from '@/jotai/settings.ts';
 
 export const WebTitle = () => {
@@ -58,7 +59,7 @@ export const WebTitle = () => {
         onChange={(e) => setWebTitle(e.target.value)}
         onPressEnter={submit}
         onBlur={submit}
-        placeholder="NanoKVM"
+        placeholder={PRODUCT_NAME}
       />
     </div>
   );

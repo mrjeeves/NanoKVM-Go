@@ -44,12 +44,12 @@ export PATH="/sdk/.build-cache/$toolchain/bin:$PATH"
 test "$(arm-none-linux-gnueabihf-gcc -dumpmachine)" = arm-none-linux-gnueabihf
 
 cd /sdk/rootfs/arm/glibc/debian
+if ! mountpoint -q /proc/sys/fs/binfmt_misc; then
+  mount -t binfmt_misc binfmt_misc /proc/sys/fs/binfmt_misc
+fi
+update-binfmts --enable qemu-arm
+grep -qx enabled /proc/sys/fs/binfmt_misc/qemu-arm
 if [[ ! -s debian_rootfs_base.tar.gz ]]; then
-  if ! mountpoint -q /proc/sys/fs/binfmt_misc; then
-    mount -t binfmt_misc binfmt_misc /proc/sys/fs/binfmt_misc
-  fi
-  update-binfmts --enable qemu-arm
-  grep -qx enabled /proc/sys/fs/binfmt_misc/qemu-arm
   # The vendor script chowns its archive to the working directory's named
   # owner. Build in a container-owned directory even when /sdk is a bind mount.
   rootfs_work=$(mktemp -d)
@@ -60,17 +60,12 @@ if [[ ! -s debian_rootfs_base.tar.gz ]]; then
   mv .debian_rootfs_base.tar.gz.part debian_rootfs_base.tar.gz
 fi
 
-# Use the SDK's Debian overlay so AXDL, USB update, and SD images all start
-# the same daemon that the kvmcomm package installs.
-install -Dm0755 /recipes/build/myownmesh rootfs_overlay/usr/bin/myownmesh
-install -Dm0644 /recipes/debhelper/packages/kvmcomm/debian/myownmesh.service \
-  rootfs_overlay/usr/lib/systemd/system/myownmesh.service
-mkdir -p rootfs_overlay/etc/systemd/system/multi-user.target.wants
-ln -sfn /usr/lib/systemd/system/myownmesh.service \
-  rootfs_overlay/etc/systemd/system/multi-user.target.wants/myownmesh.service
-
 cd /sdk/build
 make "p=$project" all "-j$BUILD_JOBS"
+# Install the actual app packages before mkfs, including metadata, maintainer
+# scripts and service presets. This keeps the web UI, bridge and their updater
+# on the same version as a device that installs the packages directly.
+bash /recipes/scripts/install-image-app.sh "out/$project/objs/debian_rootfs" "$APP_VERSION" "$MESH_REV"
 make "p=$project" install
 # The vendor AXP target also generates the SD boot pack used by both raw
 # image formats.
@@ -94,8 +89,7 @@ case "$IMAGE_FORMAT" in
 esac
 
 test -s "$image"
-mesh_rev=$(cat /recipes/build/myownmesh.rev)
-artifact="nanokvm-go-${SDK_REVISION:0:12}-mesh-$mesh_rev-$IMAGE_FORMAT.${image##*.}"
+artifact="cec-kvm-go-$APP_VERSION-$APP_REVISION-mesh-$MESH_REV-$IMAGE_FORMAT.${image##*.}"
 install -m 0644 "$image" "/output/$artifact"
 git submodule status --recursive > "/output/$artifact.submodules"
 cd /output

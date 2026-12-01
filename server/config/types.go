@@ -12,6 +12,7 @@ type Config struct {
 	Security            Security            `yaml:"security"`
 	Stun                string              `yaml:"stun"`
 	Turn                Turn                `yaml:"turn"`
+	Mesh                Mesh                `yaml:"mesh"`
 	HDMICapture         HDMICapture         `yaml:"hdmiCapture"`
 	Onboarding          Onboarding          `yaml:"onboarding"`
 	SipeedRemoteNetwork SipeedRemoteNetwork `yaml:"sipeedRemoteNetwork"`
@@ -20,8 +21,20 @@ type Config struct {
 	Hardware            Hardware            `yaml:"-"`
 }
 
+// Mesh configures the AllMyStuff bridge and its local MyOwnMesh socket.
+type Mesh struct {
+	Enabled      bool     `yaml:"enabled"`
+	Name         string   `yaml:"name"`
+	Home         string   `yaml:"home"`
+	Socket       string   `yaml:"socket"`
+	NetworkId    string   `yaml:"networkId"`
+	Label        string   `yaml:"label"`
+	Relays       []string `yaml:"relays"`
+	PublicClaims bool     `yaml:"publicClaims"`
+}
+
 type Update struct {
-	// Server is the stable application update directory; empty uses the official server.
+	// Server overrides the CEC KVM Go application release directory.
 	Server string `yaml:"server"`
 }
 

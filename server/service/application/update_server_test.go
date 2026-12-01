@@ -27,8 +27,9 @@ func TestApplicationUpdateServerChannels(t *testing.T) {
 		preview bool
 		want    string
 	}{
-		{"", false, StableURL},
-		{"", true, PreviewURL},
+		{"", false, "https://github.com/mrjeeves/NanoKVM-Go/releases/latest/download"},
+		{"", true, "https://github.com/mrjeeves/NanoKVM-Go/releases/download/preview"},
+		{StableURL + "/", true, PreviewURL},
 		{" http://192.168.1.20:8080/releases/// ", false, "http://192.168.1.20:8080/releases"},
 		{"http://192.168.1.20:8080/releases/", true, "http://192.168.1.20:8080/releases/preview"},
 	} {

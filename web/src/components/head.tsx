@@ -4,6 +4,7 @@ import { Helmet, HelmetData } from 'react-helmet-async';
 
 import { getWebTitle } from '@/api/vm.ts';
 import { existToken } from '@/lib/cookie.ts';
+import { PRODUCT_NAME } from '@/lib/product.ts';
 import { webTitleAtom } from '@/jotai/settings.ts';
 
 type HeadProps = {
@@ -29,8 +30,7 @@ export const Head = ({ title = '', description = '' }: HeadProps = {}) => {
   return (
     <Helmet
       helmetData={helmetData}
-      title={webTitle ? webTitle : title ? `${title} - NanoKVM` : undefined}
-      defaultTitle={webTitle}
+      title={webTitle || (title ? `${title} - ${PRODUCT_NAME}` : PRODUCT_NAME)}
     >
       <meta name="description" content={description} />
     </Helmet>

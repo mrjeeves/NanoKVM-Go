@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/application.ts';
 
-const OFFICIAL_UPDATE_SERVER = 'https://cdn.sipeed.com/nanokvm-go/v2';
+import { RELEASES_URL } from '@/lib/product.ts';
+
+const OFFICIAL_UPDATE_SERVER = `${RELEASES_URL}/latest/download`;
 
 type UpdateServerProps = {
   checkForUpdates: () => void;

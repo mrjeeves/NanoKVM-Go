@@ -5,6 +5,8 @@ import test from 'node:test';
 import vm from 'node:vm';
 import ts from 'typescript';
 
+import { RELEASES_URL } from '../src/lib/product.ts';
+
 const file = path.resolve(
   import.meta.dirname,
   '../src/pages/desktop/menu/settings/update/server.tsx'
@@ -67,7 +69,8 @@ function harness(api) {
     'react/jsx-runtime': { jsx, jsxs: jsx },
     antd: { Button: 'Button', Input: 'Input', Switch: 'Switch' },
     'react-i18next': { useTranslation: () => ({ t: (key) => key }) },
-    '@/api/application.ts': api
+    '@/api/application.ts': api,
+    '@/lib/product.ts': { RELEASES_URL }
   };
   const module = { exports: {} };
   vm.runInNewContext(
@@ -147,7 +150,7 @@ test('saving and restoring the server refresh versions only after persistence su
   assert.equal(app.render().input, undefined);
   await flush();
   app.render().toggle.onChange(true);
-  assert.equal(app.render().input.value, 'https://cdn.sipeed.com/nanokvm-go/v2');
+  assert.equal(app.render().input.value, `${RELEASES_URL}/latest/download`);
   assert.equal(app.pending, true);
   app.render().input.onChange({ target: { value: ' http://192.168.1.20:8080/releases/ ' } });
   app.render().button('server.save').onClick();

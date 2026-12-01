@@ -51,6 +51,8 @@ func initialize() {
 	viper.SetDefault("twoFactorAuth.window", 1)
 	viper.SetDefault("fingerRobot", string(FingerRobotModeNormal))
 	viper.SetDefault("serverFeatureSync.enabled", true)
+	viper.SetDefault("mesh.enabled", true)
+	viper.SetDefault("mesh.home", "/var/lib/myownmesh")
 
 	if err := readByFile(); err != nil {
 		var permissionErr *configurationFilePermissionError

@@ -47,11 +47,11 @@ setup-app:
 [doc("Build the pinned USB system update image and local ARMv7 app packages.")]
 build: build-go
 
-build-go: build-image build-app
+build-go: build-image
 
-[doc("Build a Go system image. Formats: recovery, axp, sd.")]
-build-image format="recovery":
-    bash scripts/build-system.sh {{quote(format)}}
+[doc("Build a complete Go image. Formats: recovery, axp, sd. Optionally reuse built packages.")]
+build-image format="recovery" package-dir="":
+    bash scripts/build-system.sh {{quote(format)}} {{quote(package-dir)}}
 
 [doc("Build the native ARMv7 components, web UI, and Debian packages.")]
 build-app:

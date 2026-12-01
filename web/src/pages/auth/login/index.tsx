@@ -8,6 +8,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import * as api from '@/api/auth.ts';
 import { existToken, setToken } from '@/lib/cookie.ts';
 import * as storage from '@/lib/localstorage.ts';
+import { PRODUCT_LOGO, PRODUCT_NAME } from '@/lib/product.ts';
 import { isMockedDevelopment } from '@/lib/runtime-mode.ts';
 import { safeLoginRedirect } from '@/lib/safe-redirect.ts';
 import { useAuthRateLimit } from '@/hooks/useAuthRateLimit.ts';
@@ -315,8 +316,9 @@ export const Login = () => {
           <div className="flex flex-col items-center justify-center pb-4">
             <img
               id="logo"
-              src="/sipeed.ico"
-              alt="Sipeed"
+              className="size-16 object-contain"
+              src={PRODUCT_LOGO}
+              alt=""
               onClick={(evt) => {
                 evt.preventDefault();
                 (evt.target as HTMLImageElement).classList.add('animate-spin');
@@ -325,6 +327,7 @@ export const Login = () => {
                 }, 1000);
               }}
             />
+            <h1 className="mt-3 text-xl font-semibold">{PRODUCT_NAME}</h1>
           </div>
 
           {isDirectLoginLoading ? (
