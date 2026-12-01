@@ -529,6 +529,10 @@ reset_data_private_data() {
         if ! clear_data_directory_contents "$data_dir"; then
             return 1
         fi
+        if [ -e "$image_file" ] && ! /kvmcomm/scripts/mount.py seed >>"$LOG_FILE" 2>&1; then
+            echo "$(date) - Failed to restore the virtual disk starter files" >>"$LOG_FILE"
+            return 1
+        fi
         sync
     fi
 
@@ -553,6 +557,12 @@ reset_data_private_data() {
             return 1
         fi
     fi
+    if [ -f "$image_file" ] && [ ! -L "$image_file" ] && ! touch /boot/usb.disk1; then
+        echo "$(date) - Failed to restore the virtual disk default" >>"$LOG_FILE"
+        restore_usbdev_if_needed || true
+        return 1
+    fi
+
     if ! restore_usbdev_if_needed; then
         echo "$(date) - Failed to restore USB state after data cleanup" >>"$LOG_FILE"
         return 1

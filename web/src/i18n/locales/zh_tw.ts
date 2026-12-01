@@ -176,12 +176,12 @@ const zh_tw = {
         connect: '無法連線至 Wi-Fi。請檢查網路名稱、密碼和裝置 Wi-Fi 狀態後再試。'
       },
       title: 'Wi-Fi',
-      description: '設定 NanoKVM WiFi',
+      description: '設定 CEC KVM Go WiFi',
       submitted: {
-        title: '稍等片刻，NanoKVM 正在努力連網',
+        title: '稍等片刻，CEC KVM Go 正在努力連網',
         tipsTitle: '接下來可以這樣做',
         tipSwitch: '手機現在可以切回原來的 Wi-Fi 了',
-        tipCheck: '稍後到 NanoKVM 的螢幕上查看新的 IP 位址，用瀏覽器存取它',
+        tipCheck: '稍後到 CEC KVM Go 的螢幕上查看新的 IP 位址，用瀏覽器存取它',
         tipRetry: '如果等了很久都沒有動靜，請確認網路名稱和密碼無誤後再試一次'
       },
       invalidMode: '目前模式不支援設定網路。請先前往裝置啟用 Wi-Fi 配置模式。',
@@ -225,7 +225,7 @@ const zh_tw = {
         invalid: '此 QR 碼不包含可用的 Wi-Fi 資訊。',
         pickerUnavailable:
           '相機或相簿沒有開啟？目前的登入視窗可能不允許，請改用手機瀏覽器開啟以下網址：',
-        confirmTitle: '要將 NanoKVM 連線到 {{ssid}} 嗎？',
+        confirmTitle: '要將 CEC KVM Go 連線到 {{ssid}} 嗎？',
         confirmDescription: '以下網路資訊來自 QR 碼，請確認後再連線。',
         openNetwork: '此網路沒有密碼。',
         connectBtn: '連線',

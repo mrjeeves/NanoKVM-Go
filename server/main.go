@@ -22,6 +22,8 @@ import (
 	"NanoKVM-Server/router"
 	"NanoKVM-Server/service/ai"
 	"NanoKVM-Server/service/application"
+	"NanoKVM-Server/service/mesh"
+	"NanoKVM-Server/service/mesh/glue"
 	"NanoKVM-Server/service/storage/diskfs"
 	"NanoKVM-Server/service/uistate"
 	"NanoKVM-Server/service/vm"
@@ -159,6 +161,14 @@ func run() error {
 	}
 
 	router.Init(r)
+	var bridge *mesh.Bridge
+	if conf.Mesh.Enabled {
+		bridge = mesh.NewBridge(r, conf, application.CurrentVersion())
+		bridge.SetVideoSource(glue.NewVideoSource())
+		bridge.SetInputSink(glue.NewInputSink())
+		go bridge.Start(meshStop)
+	}
+	mesh.RegisterRoutes(r, bridge)
 	startUIStateSocketServer()
 	httpAddr := fmt.Sprintf(":%d", conf.Port.Http)
 
@@ -440,10 +450,14 @@ func formatRedirectHost(host string, port string) string {
 	return host
 }
 
-var disposeOnce sync.Once
+var (
+	disposeOnce sync.Once
+	meshStop    = make(chan struct{})
+)
 
 func dispose() {
 	disposeOnce.Do(func() {
+		close(meshStop)
 		if err := vm.ShutdownFingerRobotController(); err != nil {
 			log.Printf("failed to release finger robot during shutdown: %v", err)
 		}

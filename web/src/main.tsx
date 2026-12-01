@@ -8,6 +8,7 @@ import { App } from './app.tsx';
 import { MainError } from './components/main-error.tsx';
 import { isMockedDevelopment } from './lib/runtime-mode.ts';
 
+import '@fontsource-variable/inter/index.css';
 import './i18n';
 import './assets/styles/index.css';
 

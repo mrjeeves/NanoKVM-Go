@@ -192,7 +192,17 @@ COPY kvm_vin/conanfile.py /tmp/nanokvm-go/kvm_vin/conanfile.py
 COPY kvm_ui/conanfile.py /tmp/nanokvm-go/kvm_ui/conanfile.py
 COPY nano_ocr/conanfile.py /tmp/nanokvm-go/nano_ocr/conanfile.py
 
+# Prime Conan's source cache with the verified upstream fmt archive. A cold CI
+# run received bytes that did not match the recipe's SHA through Conan's download.
 RUN set -eux; \
+    source_cache="$(mktemp -d)"; \
+    trap 'rm -rf "${source_cache}"' EXIT; \
+    fmt_sha256=40fc58bebcf38c759e11a7bd8fdc163507d2423ef5058bba7f26280c5b9c5465; \
+    fmt_archive="${source_cache}/s/${fmt_sha256}"; \
+    mkdir -p "${source_cache}/s"; \
+    curl --fail --location --retry 3 --output "${fmt_archive}" \
+        https://github.com/fmtlib/fmt/releases/download/11.0.2/fmt-11.0.2.zip; \
+    echo "${fmt_sha256}  ${fmt_archive}" | sha256sum --check --strict; \
     mkdir -p /tmp/nanokvm-go/support/toolchains; \
     ln -s /opt/armv7-toolchain \
         /tmp/nanokvm-go/support/toolchains/armv7-toolchain; \
@@ -204,14 +214,14 @@ RUN set -eux; \
         --switch; \
     conan profile detect --force; \
     profile=/tmp/nanokvm-go/support/scripts/nanokvm-go; \
-    conan install /tmp/nanokvm-go/libkvm \
-        --build=missing --profile:build=default --profile:host="${profile}"; \
-    conan install /tmp/nanokvm-go/kvm_vin \
-        --build=missing --profile:build=default --profile:host="${profile}"; \
-    conan install /tmp/nanokvm-go/kvm_ui \
-        --build=missing --profile:build=default --profile:host="${profile}"; \
-    conan install /tmp/nanokvm-go/nano_ocr \
-        --build=missing --profile:build=default --profile:host="${profile}" \
+    warm_conan() { \
+        conan install --build=missing --profile:build=default --profile:host="${profile}" \
+            --core-conf "core.sources:download_cache=${source_cache}" "$@"; \
+    }; \
+    warm_conan /tmp/nanokvm-go/libkvm; \
+    warm_conan /tmp/nanokvm-go/kvm_vin; \
+    warm_conan /tmp/nanokvm-go/kvm_ui; \
+    warm_conan /tmp/nanokvm-go/nano_ocr \
         --settings:host compiler.libcxx=libstdc++11 \
         --options:host 'libcurl/*:shared=True'; \
     conan cache clean '*' --source --build --download; \

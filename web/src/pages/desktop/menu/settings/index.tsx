@@ -15,6 +15,7 @@ import {
   SettingsIcon,
   SmartphoneIcon,
   UserRoundIcon,
+  WaypointsIcon,
   XIcon
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -23,6 +24,7 @@ import * as api from '@/api/application.ts';
 import * as ls from '@/lib/localstorage.ts';
 import { isMockedDevelopment } from '@/lib/runtime-mode.ts';
 import { isNewerVersion } from '@/lib/version.ts';
+import { PRODUCT_LOGO } from '@/lib/product.ts';
 import { isKeyboardEnableAtom } from '@/jotai/keyboard.ts';
 import {
   isSettingsDetailOpenAtom,
@@ -41,6 +43,7 @@ import { AI } from './ai';
 import { Appearance } from './appearance';
 import { Apps } from './apps';
 import { Device } from './device';
+import { Mesh } from './mesh';
 import { RemoteNetwork } from './remote-network';
 import { Screen } from './screen';
 import { Update } from './update';
@@ -71,6 +74,7 @@ export const Settings = ({ tooltipPlacement = 'bottom' }: SettingsProps) => {
     { id: 'appearance', icon: <PaletteIcon size={16} />, component: <Appearance /> },
     { id: 'screen', icon: <MonitorIcon size={16} />, component: <Screen /> },
     { id: 'device', icon: <SmartphoneIcon size={16} />, component: <Device /> },
+    { id: 'mesh', icon: <WaypointsIcon size={16} />, component: <Mesh /> },
     { id: 'ai', icon: <BotIcon size={16} />, component: <AI /> },
     { id: 'apps', icon: <PackageIcon size={16} />, component: <Apps /> },
     {
@@ -140,9 +144,10 @@ export const Settings = ({ tooltipPlacement = 'bottom' }: SettingsProps) => {
     }
   }
 
-  function openModal() {
+  function openModal(tab: SettingTab = 'about') {
     setIsSettingsOpen(true);
-    setIsMobileDetailOpen(false);
+    setSettingTab(tab);
+    setIsMobileDetailOpen(tab !== 'about');
     setIsKeyboardEnable(false);
     setSubmenuOpenCount((count) => count + 1);
   }
@@ -310,6 +315,15 @@ export const Settings = ({ tooltipPlacement = 'bottom' }: SettingsProps) => {
 
   return (
     <>
+      <Tooltip title={isMobileSettingsLayout ? null : t('settings.mesh.title')} placement={tooltipPlacement}>
+        <ButtonBase
+          aria-label={t('settings.mesh.title')}
+          className="flex size-[30px] items-center justify-center rounded enabled:hover:bg-neutral-700/80 enabled:active:bg-neutral-600/70"
+          onClick={() => openModal('mesh')}
+        >
+          <img className="size-[18px] object-contain" src={PRODUCT_LOGO} alt="" />
+        </ButtonBase>
+      </Tooltip>
       <Tooltip
         title={isMobileSettingsLayout ? null : t('settings.title')}
         placement={tooltipPlacement}
@@ -322,7 +336,7 @@ export const Settings = ({ tooltipPlacement = 'bottom' }: SettingsProps) => {
               : t('settings.title')
           }
           className="group flex h-[30px] w-[30px] items-center justify-center rounded text-neutral-300 transition-colors enabled:hover:bg-neutral-700/80 enabled:hover:text-white enabled:active:bg-neutral-600/70"
-          onClick={openModal}
+          onClick={() => openModal()}
         >
           <Badge dot={isUpdateAvailable} color="blue" offset={[0, 2]}>
             <div className="pt-[3px] text-neutral-300 transition-colors group-hover:text-white group-active:text-white">

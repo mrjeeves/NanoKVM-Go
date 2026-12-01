@@ -10,6 +10,8 @@ import dbus
 import contextlib
 import fcntl
 import json
+import tempfile
+import shutil
 
 debug = False
 data_mount_path = "/data"
@@ -19,6 +21,9 @@ reserved_space_mb = 5120
 storage_lock_path = "/run/nanokvm-storage.lock"
 usb_access_marker = "/run/nanokvm-data-usb"
 data_image_path = "/exfat.img"
+shared_disk_marker = "/boot/usb.disk1"
+starter_files_dir = "/kvmcomm/usbdisk"
+starter_files = ("autorun.inf", "cec.ico", "cecsupport.ps1", "CEC-Support.cmd")
 gadget_functions = "/sys/kernel/config/usb_gadget/g0/functions"
 
 
@@ -229,7 +234,7 @@ def clear_data_directory():
     else:
         log("/data directory does not exist.")
 
-def create_exfat_image(img_file="exfat.img", size_mb=500):
+def create_exfat_image(img_file="exfat.img", size_mb=500, label=None):
     size_bytes = size_mb * 1024 * 1024
     log(f"Creating {size_mb}MB exFAT image: {img_file}")
     try:
@@ -238,7 +243,10 @@ def create_exfat_image(img_file="exfat.img", size_mb=500):
     except Exception as e:
         log(f"Failed to create file: {e}")
         sys.exit(1)
-    if run(["mkfs.exfat", img_file]) != 0:
+    command = ["mkfs.exfat"]
+    if label:
+        command.extend(["-L", label])
+    if run([*command, img_file]) != 0:
         try:
             os.remove(img_file)
         except OSError:
@@ -289,6 +297,47 @@ def validate_image_size_mb(size_mb, target_dir='/'):
         )
         sys.exit(1)
 
+def seed_disk_files(directory):
+    for name in starter_files:
+        with open(os.path.join(starter_files_dir, name), "rb") as source:
+            with open(os.path.join(directory, name), "xb") as target:
+                shutil.copyfileobj(source, target)
+
+
+def create_shared_disk_image(image_path, size_mb):
+    with tempfile.TemporaryDirectory(prefix=".virtual-disk-", dir=os.path.dirname(image_path)) as staging:
+        image = os.path.join(staging, "exfat.img")
+        directory = os.path.join(staging, "disk")
+        os.mkdir(directory)
+        create_exfat_image(img_file=image, size_mb=size_mb, label="CEC KVM")
+        if run(["mount", "-t", "exfat", "-o", "loop,rw,nosuid,nodev,noexec", image, directory]) != 0:
+            raise RuntimeError("Failed to mount the new virtual disk")
+        try:
+            seed_disk_files(directory)
+        finally:
+            if run(["umount", directory]) != 0:
+                raise RuntimeError("Failed to unmount the new virtual disk")
+        os.link(image, image_path)
+
+
+def provision_default_disk():
+    if os.path.lexists(data_image_path):
+        raise RuntimeError("Virtual disk image path already exists")
+    require_storage_detached()
+    if os.path.lexists(data_mount_path):
+        if os.path.islink(data_mount_path) or os.path.ismount(data_mount_path):
+            raise RuntimeError(f"Cannot provision a virtual disk over {data_mount_path}")
+        if os.listdir(data_mount_path):
+            raise RuntimeError(f"Cannot provision a virtual disk over existing {data_mount_path} files")
+    target_dir = os.path.dirname(data_image_path)
+    validate_image_size_mb(min_image_size_mb, target_dir=target_dir)
+    # Record the preference before publishing the image so an interrupted
+    # first boot can retry without treating the image as detached.
+    with open(shared_disk_marker, "a"):
+        pass
+    create_shared_disk_image(data_image_path, min_image_size_mb)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Manage exFAT image creation.")
     subparsers = parser.add_subparsers(dest='command', required=True, help='Available commands')
@@ -304,7 +353,7 @@ def main():
     remove_parser = subparsers.add_parser('remove', help='Remove exFAT image and disable mount')
     remove_parser.add_argument('--file', default='/exfat.img', help='Image file name to remove (default: /exfat.img)')
     remove_parser.add_argument('--debug', action='store_true', help='Enable debug output')
-    for command in ('readonly', 'local', 'refresh-readonly'):
+    for command in ('provision-default', 'seed', 'readonly', 'local', 'refresh-readonly'):
         mode_parser = subparsers.add_parser(command, help='Switch storage ownership under the shared lock')
         mode_parser.add_argument('--debug', action='store_true')
 
@@ -317,7 +366,13 @@ def main():
 
 
 def execute_action(args):
-    if args.command == 'readonly':
+    if args.command == 'provision-default':
+        provision_default_disk()
+    elif args.command == 'seed':
+        require_storage_detached()
+        verify_data_mode(True)
+        seed_disk_files(data_mount_path)
+    elif args.command == 'readonly':
         prepare_usb_storage()
     elif args.command == 'refresh-readonly':
         refresh_readonly_storage()
@@ -331,7 +386,7 @@ def execute_action(args):
                 args.size = get_default_image_size_mb(target_dir=target_dir)
             else:
                 validate_image_size_mb(args.size, target_dir=target_dir)
-            create_exfat_image(img_file=args.file, size_mb=args.size)
+            create_shared_disk_image(os.path.abspath(args.file), args.size)
             clear_data_directory()
         manage_data_mount('enable')
         if backing_file('disk1'):

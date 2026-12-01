@@ -175,12 +175,12 @@ const zh = {
         connect: '未能连接到 Wi-Fi。请检查网络名称、密码和设备 Wi-Fi 状态后重试。'
       },
       title: 'Wi-Fi',
-      description: '配置 NanoKVM Wi-Fi 信息',
+      description: '配置 CEC KVM Go Wi-Fi 信息',
       submitted: {
-        title: '稍等片刻，NanoKVM 正在努力联网',
+        title: '稍等片刻，CEC KVM Go 正在努力联网',
         tipsTitle: '接下来可以这样做',
         tipSwitch: '手机现在可以切回原来的 Wi-Fi 了',
-        tipCheck: '稍后到 NanoKVM 的屏幕上查看新的 IP 地址，用浏览器访问它',
+        tipCheck: '稍后到 CEC KVM Go 的屏幕上查看新的 IP 地址，用浏览器访问它',
         tipRetry: '如果等了很久都没有动静，请确认网络名称和密码无误后再试一次'
       },
       invalidMode: '当前模式不支持配置网络。请先前往设备启用 Wi-Fi 配置模式。',
@@ -224,7 +224,7 @@ const zh = {
         invalid: '该二维码不包含可用的 Wi-Fi 信息。',
         pickerUnavailable:
           '相机或相册没有打开？当前登录窗口可能不允许，请在手机浏览器中打开以下地址：',
-        confirmTitle: '将 NanoKVM 连接到 {{ssid}}？',
+        confirmTitle: '将 CEC KVM Go 连接到 {{ssid}}？',
         confirmDescription: '以下网络信息来自二维码，请确认后再连接。',
         openNetwork: '该网络没有密码。',
         connectBtn: '连接',
@@ -477,6 +477,61 @@ const zh = {
       resumeFailed: '继续下载失败'
     },
     settings: {
+      mesh: {
+        title: 'AllMyStuff',
+        launcherDescription: '认领此 KVM、查看连接状态并批准支持请求。',
+        loading: '加载中...',
+        queryFailed: '获取 Mesh 状态失败',
+        disabled: '设备配置中已禁用 Mesh 桥接。',
+        joiningMesh: '配对网络',
+        joiningMeshDesc:
+          '在 AllMyStuff 中加入该网络即可找到并认领此设备。设备重置后会重新回到该网络。',
+        remoteClaiming: '远程认领',
+        claimCodeDesc:
+          '在 AllMyStuff → 设备组 → “认领远程设备” 中输入此代码，即可通过互联网认领此设备。请只将代码告知设备的所有者 — 它是私密的会合凭证，认领完成后会自动更换。',
+        rotateCode: '更换代码',
+        remoteClaimingOff:
+          '远程认领已关闭：只有与设备处于同一局域网的机器才能认领它。如需通过互联网认领，请在设备的 server.yaml 中设置 mesh.publicClaims: true（仅限配置文件 — 无法在此页面开启）。',
+        waiting: '正在等待 Mesh 守护进程...',
+        status: '状态',
+        claimState: '认领状态',
+        claimable: '可认领 — 等待认领',
+        claimed: '已认领',
+        claimedFleet: '已认领 — 设备组 {{name}}',
+        label: '显示名称',
+        attachedTo: '连接的主机',
+        notAttached: '未连接主机',
+        nodeId: '节点 ID',
+        connection: '连接状态',
+        connected: '已连接',
+        disconnected: '未连接',
+        memberships: '已加入的网络',
+        noMemberships: '尚未加入任何网络',
+        fleet: '设备组',
+        joining: '配对',
+        supportNumber: '支持编号',
+        supportDesc: '将此编号告诉技术人员，然后批准其连接请求。',
+        approvalOpen: '允许下一个请求连接：剩余 {{time}}',
+        approvalClosed: '批准窗口已关闭',
+        approvalOwnerOnly: '请登录 KVM 网页应用批准支持请求。通过 AllMyStuff 隧道访问时，还需要 KVM 所有者或设备组成员权限。',
+        armApproval: '批准当前或下一个请求',
+        refreshApproval: '刷新 5 分钟窗口',
+        approvalDesc:
+          '批准一个待处理请求，或 5 分钟内的下一个请求，并授予 3 小时访问权限。',
+        accessApproved: '技术人员访问已批准',
+        technician: '技术人员',
+        requestDesc: '希望连接此 KVM。',
+        verifyCode: '请与技术人员核对验证码：',
+        approveRequest: '批准 3 小时',
+        denyRequest: '拒绝',
+        reset: '重置为待认领',
+        resetDesc:
+          '忘记当前所有者并将此设备恢复为待认领模式。如果在 AllMyStuff 中取消认领未生效、设备仍显示已认领，可使用此功能。仅可在本地网络中使用，无法通过 mesh 远程操作。',
+        resetConfirmTitle: '重置此设备？',
+        resetConfirmDesc: '设备将忘记其所有者和设备组，并重新变为可认领。',
+        resetConfirmOk: '重置',
+        resetConfirmCancel: '取消'
+      },
       back: '返回',
       close: '关闭',
       ai: {

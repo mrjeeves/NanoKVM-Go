@@ -24,6 +24,7 @@ const allowedSameAsEnglish = new Set([
   'wol.title',
   'settings.tabs.tailscale',
   'settings.about.mdns',
+  'settings.mesh.title',
   'settings.screen.bitrate.title',
   'settings.tailscale.title',
   'settings.tailscale.tailscale',
@@ -432,7 +433,12 @@ function main() {
   const englishKeys = [...english.keys()].sort();
   for (const [language, translations] of localeMaps) {
     const translationKeys = [...translations.keys()].sort();
-    const missing = englishKeys.filter((key) => !translations.has(key));
+    // The Go ships the same English and Simplified Chinese AllMyStuff settings
+    // as the Pro. i18next falls back to English for these keys in other locales.
+    const hasMeshTranslations = language === 'en' || language === 'zh';
+    const missing = englishKeys.filter(
+      (key) => !translations.has(key) && (hasMeshTranslations || !key.startsWith('settings.mesh.'))
+    );
     const extra = translationKeys.filter((key) => !english.has(key));
 
     for (const key of missing) errors.push(`${language}: missing key ${key}`);

@@ -192,9 +192,9 @@ const de = {
           'Verbindung mit Wi-Fi nicht möglich. Prüfen Sie Netzwerkname, Passwort und Wi-Fi-Status des Geräts und versuchen Sie es erneut.'
       },
       title: 'Wi-Fi',
-      description: 'Wi-Fi Konfiguration für NanoKVM',
+      description: 'Wi-Fi Konfiguration für CEC KVM Go',
       submitted: {
-        title: 'Einen Moment bitte – NanoKVM verbindet sich mit deinem WLAN',
+        title: 'Einen Moment bitte – CEC KVM Go verbindet sich mit deinem WLAN',
         tipsTitle: 'Wie geht es weiter?',
         tipSwitch: 'Du kannst dein Handy jetzt wieder mit deinem normalen WLAN verbinden.',
         tipCheck:
@@ -245,7 +245,7 @@ const de = {
         invalid: 'Dieser QR-Code enthält keine verwendbaren Wi-Fi-Daten.',
         pickerUnavailable:
           'Es öffnet sich nichts? Dieses Anmeldefenster blockiert möglicherweise die Kamera und Fotos. Öffnen Sie stattdessen diese Adresse im Browser Ihres Telefons:',
-        confirmTitle: 'NanoKVM mit {{ssid}} verbinden?',
+        confirmTitle: 'CEC KVM Go mit {{ssid}} verbinden?',
         confirmDescription:
           'Diese Netzwerkdaten stammen aus einem QR-Code. Überprüfen Sie sie, bevor Sie sich verbinden.',
         openNetwork: 'Dieses Netzwerk hat kein Passwort.',

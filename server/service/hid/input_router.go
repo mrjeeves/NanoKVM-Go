@@ -12,6 +12,7 @@ const (
 	InternalInputSessionJiggler       uint64 = internalInputSessionBase + 3
 	InternalInputSessionKeyboardQueue uint64 = internalInputSessionBase + 4
 	InternalInputSessionMouseQueue    uint64 = internalInputSessionBase + 5
+	InternalInputSessionMesh          uint64 = internalInputSessionBase + 6
 )
 
 type InputRouterSink interface {

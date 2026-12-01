@@ -189,13 +189,13 @@ const id = {
           'Tidak dapat terhubung ke Wi-Fi. Periksa nama jaringan, kata sandi, dan status Wi-Fi perangkat, lalu coba lagi.'
       },
       title: 'Wi-Fi',
-      description: 'Konfigurasi Wi-Fi untuk NanoKVM',
+      description: 'Konfigurasi Wi-Fi untuk CEC KVM Go',
       submitted: {
-        title: 'Tunggu sebentar — NanoKVM sedang menghubungkan ke Wi-Fi Anda',
+        title: 'Tunggu sebentar — CEC KVM Go sedang menghubungkan ke Wi-Fi Anda',
         tipsTitle: 'Selanjutnya',
         tipSwitch: 'Sekarang Anda dapat mengembalikan ponsel ke Wi-Fi biasa.',
         tipCheck:
-          'Sebentar lagi, lihat alamat IP baru di layar NanoKVM, lalu buka di browser Anda.',
+          'Sebentar lagi, lihat alamat IP baru di layar CEC KVM Go, lalu buka di browser Anda.',
         tipRetry:
           'Jika setelah beberapa saat tidak ada perubahan, periksa nama jaringan dan kata sandi, lalu coba lagi.'
       },
@@ -242,7 +242,7 @@ const id = {
         invalid: 'Kode QR ini tidak berisi detail Wi-Fi yang dapat digunakan.',
         pickerUnavailable:
           'Tidak ada yang terbuka? Jendela masuk ini mungkin memblokir kamera dan foto. Sebagai gantinya, buka alamat ini di browser ponsel Anda:',
-        confirmTitle: 'Hubungkan NanoKVM ke {{ssid}}?',
+        confirmTitle: 'Hubungkan CEC KVM Go ke {{ssid}}?',
         confirmDescription:
           'Detail jaringan ini berasal dari kode QR. Periksa sebelum menghubungkan.',
         openNetwork: 'Jaringan ini tidak memiliki kata sandi.',

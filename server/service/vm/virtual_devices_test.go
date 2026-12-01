@@ -186,6 +186,7 @@ func TestGetDiskCommandsInitializesSelectedCapacity(t *testing.T) {
 	wantCommands := []string{
 		"rm -f " + virtualDisk,
 		"touch " + virtualDisk,
+		"rm -f " + virtualDiskOptOut,
 		scriptUsbDev + " restart",
 	}
 	if !reflect.DeepEqual(commands, wantCommands) {
@@ -226,6 +227,7 @@ func TestGetDiskCommandsReusesInitializedStorageWithoutCapacity(t *testing.T) {
 	if !reflect.DeepEqual(commands, []string{
 		"rm -f " + virtualDisk,
 		"touch " + virtualDisk,
+		"rm -f " + virtualDiskOptOut,
 		scriptUsbDev + " restart",
 	}) {
 		t.Fatalf("commands = %#v", commands)

@@ -1,9 +1,9 @@
 {
-  "name": "NanoKVM",
-  "short_name": "NanoKVM",
+  "name": "CEC KVM Go",
+  "short_name": "CEC KVM Go",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000"
+  "background_color": "#070711",
+  "theme_color": "#070711"
 }

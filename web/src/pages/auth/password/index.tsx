@@ -11,6 +11,7 @@ import * as storage from '@/lib/localstorage.ts';
 import { isKeyboardEnableAtom } from '@/jotai/keyboard.ts';
 import { isSettingsDetailOpenAtom, isSettingsOpenAtom, settingTabAtom } from '@/jotai/settings.ts';
 import { Head } from '@/components/head.tsx';
+import { ProductIdentity } from '@/components/product-identity.tsx';
 
 type PasswordLocationState = {
   sensitiveAction?: 'change_password';
@@ -293,6 +294,7 @@ export const Password = () => {
       <Head title={t('head.changePassword')} />
 
       <div className="flex h-screen w-screen flex-col items-center justify-center space-y-5">
+        <ProductIdentity />
         <h2 className="text-xl font-semibold text-neutral-100">{t('auth.changePassword')}</h2>
         {renderPasswordForm()}
       </div>

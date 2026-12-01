@@ -22,6 +22,7 @@ override_dh_install:
 
 override_dh_installsystemd:
 	dh_installsystemd --name=kvmcomm kvmcomm.service
+	dh_installsystemd --name=myownmesh myownmesh.service
 	dh_installsystemd --name=wifi --no-stop-on-upgrade wifi.service
 	dh_installsystemd --name=usbdev usbdev.service
 	dh_installsystemd --no-enable --no-start --name=data --no-stop-on-upgrade data.mount

@@ -57,6 +57,10 @@ var defaultConfig = &Config{
 		TurnUser: "",
 		TurnCred: "",
 	},
+	Mesh: Mesh{
+		Enabled: true,
+		Home:    "/var/lib/myownmesh",
+	},
 	HDMICapture: HDMICapture{
 		Enabled: true,
 	},

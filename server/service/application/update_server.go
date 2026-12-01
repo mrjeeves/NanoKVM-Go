@@ -43,7 +43,7 @@ func applicationUpdateBaseURL(server string, preview bool) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	if baseURL == "" {
+	if baseURL == "" || baseURL == StableURL {
 		if preview {
 			return PreviewURL, nil
 		}

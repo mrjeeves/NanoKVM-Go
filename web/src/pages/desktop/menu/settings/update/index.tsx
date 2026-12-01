@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 
 import * as api from '@/api/application.ts';
 import type { ApplicationUpdateStatus } from '@/api/application.ts';
+import { REPOSITORY_URL } from '@/lib/product.ts';
 import { isNewerVersion, normalizeVersion } from '@/lib/version.ts';
 import { client } from '@/lib/websocket.ts';
 import { ButtonBase } from '@/components/ui/button-base.tsx';
@@ -906,7 +907,7 @@ export const Update = ({ setIsLocked }: UpdateProps) => {
           <Button
             type="link"
             size="small"
-            href="https://github.com/sipeed/NanoKVM-Go/blob/main/CHANGELOG.md"
+            href={`${REPOSITORY_URL}/blob/main/CHANGELOG.md`}
             target="_blank"
             disabled={isBusy}
           >

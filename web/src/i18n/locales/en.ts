@@ -184,13 +184,13 @@ const en = {
           'Unable to connect to Wi-Fi. Check the network name, password, and device Wi-Fi status, then try again.'
       },
       title: 'Wi-Fi',
-      description: 'Configure Wi-Fi for NanoKVM',
+      description: 'Configure Wi-Fi for CEC KVM Go',
       submitted: {
-        title: 'Hang tight — NanoKVM is joining your Wi-Fi',
+        title: 'Hang tight — CEC KVM Go is joining your Wi-Fi',
         tipsTitle: 'What’s next',
         tipSwitch: 'You can switch your phone back to your usual Wi-Fi now.',
         tipCheck:
-          'In a moment, check the NanoKVM screen for its new IP address and open it in your browser.',
+          'In a moment, check the CEC KVM Go screen for its new IP address and open it in your browser.',
         tipRetry:
           'If nothing shows up after a while, double-check the network name and password, then try again.'
       },
@@ -237,7 +237,7 @@ const en = {
         invalid: 'This QR code does not contain usable Wi-Fi details.',
         pickerUnavailable:
           "Nothing opened? This sign-in window may block the camera and photos. Open this address in your phone's browser instead:",
-        confirmTitle: 'Connect NanoKVM to {{ssid}}?',
+        confirmTitle: 'Connect CEC KVM Go to {{ssid}}?',
         confirmDescription:
           'These network details came from a QR code. Check them before connecting.',
         openNetwork: 'This network has no password.',
@@ -504,6 +504,61 @@ const en = {
       resumeFailed: 'Failed to resume the download'
     },
     settings: {
+      mesh: {
+        title: 'AllMyStuff',
+        launcherDescription: 'Claim this KVM, check its connection, and approve support requests.',
+        loading: 'Loading...',
+        queryFailed: 'Failed to get mesh status',
+        disabled: 'The mesh bridge is disabled in the device configuration.',
+        joiningMesh: 'Joining Mesh',
+        joiningMeshDesc:
+          "Look for this device under Ready to claim in AllMyStuff. You can also join this mesh to find it.",
+        remoteClaiming: 'Remote Claiming',
+        claimCodeDesc:
+          'Enter this code in AllMyStuff → Fleet → "Claim a remote device" to claim this device over the internet. Share it only with the intended owner — it is the private meeting point, and it rotates after a claim.',
+        rotateCode: 'New code',
+        remoteClaimingOff:
+          'Remote claiming is off: this device can only be claimed from a machine on the same local network. To allow claiming over the internet, set mesh.publicClaims: true in its server.yaml (config file only — it cannot be enabled from here).',
+        waiting: 'Waiting for the mesh daemon...',
+        status: 'Status',
+        claimState: 'Claim State',
+        claimable: 'Claimable — waiting for adoption',
+        claimed: 'Claimed',
+        claimedFleet: 'Claimed — fleet {{name}}',
+        label: 'Label',
+        attachedTo: 'Attached Machine',
+        notAttached: 'Not attached',
+        nodeId: 'Node ID',
+        connection: 'Connection',
+        connected: 'Connected',
+        disconnected: 'Disconnected',
+        memberships: 'Mesh Memberships',
+        noMemberships: 'Not joined to any mesh yet',
+        fleet: 'fleet',
+        joining: 'joining',
+        supportNumber: 'Support Number',
+        supportDesc: 'Share this number with your technician, then approve their request.',
+        approvalOpen: 'Next request can connect: {{time}} remaining',
+        approvalClosed: 'Approval window closed',
+        approvalOwnerOnly: 'Sign in to the KVM web app to approve support. Over an AllMyStuff tunnel, approval also requires KVM ownership or fleet access.',
+        armApproval: 'Approve current or next request',
+        refreshApproval: 'Refresh 5-minute window',
+        approvalDesc:
+          'Approves one waiting request, or the next request within 5 minutes, for 3 hours of access.',
+        accessApproved: 'Technician access approved',
+        technician: 'A technician',
+        requestDesc: 'Wants to connect to this KVM.',
+        verifyCode: 'Verify code with your technician:',
+        approveRequest: 'Approve for 3 hours',
+        denyRequest: 'Decline',
+        reset: 'Reset to claim mode',
+        resetDesc:
+          "Forget the current owner and return this device to claim mode. Use this if it's stuck showing claimed after an unclaim in AllMyStuff didn't take. Only works from the local network, not over the mesh.",
+        resetConfirmTitle: 'Reset this device?',
+        resetConfirmDesc: 'It will forget its owner and fleet and become claimable again.',
+        resetConfirmOk: 'Reset',
+        resetConfirmCancel: 'Cancel'
+      },
       back: 'Back',
       close: 'Close',
       ai: {
@@ -634,7 +689,7 @@ const en = {
       },
       title: 'Settings',
       about: {
-        title: 'About NanoKVM',
+        title: 'About',
         information: 'Information',
         ip: 'IP',
         mdns: 'mDNS',

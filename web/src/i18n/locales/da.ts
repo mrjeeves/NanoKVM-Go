@@ -189,9 +189,9 @@ const da = {
           'Kunne ikke oprette forbindelse til Wi-Fi. Kontrollér netværksnavn, adgangskode og enhedens Wi-Fi-status, og prøv igen.'
       },
       title: 'Wi-Fi',
-      description: 'Konfigurer Wi-Fi for NanoKVM',
+      description: 'Konfigurer Wi-Fi for CEC KVM Go',
       submitted: {
-        title: 'Et øjeblik — NanoKVM opretter forbindelse til dit Wi-Fi',
+        title: 'Et øjeblik — CEC KVM Go opretter forbindelse til dit Wi-Fi',
         tipsTitle: 'Hvad nu?',
         tipSwitch: 'Du kan nu skifte telefonen tilbage til dit sædvanlige Wi-Fi.',
         tipCheck:
@@ -242,7 +242,7 @@ const da = {
         invalid: 'Denne QR-kode indeholder ikke brugbare Wi-Fi-oplysninger.',
         pickerUnavailable:
           'Åbnede intet? Dette login-vindue kan blokere kameraet og billeder. Åbn i stedet denne adresse i telefonens browser:',
-        confirmTitle: 'Opret forbindelse mellem NanoKVM og {{ssid}}?',
+        confirmTitle: 'Opret forbindelse mellem CEC KVM Go og {{ssid}}?',
         confirmDescription:
           'Disse netværksoplysninger stammer fra en QR-kode. Kontrollér dem, før du opretter forbindelse.',
         openNetwork: 'Dette netværk har ingen adgangskode.',

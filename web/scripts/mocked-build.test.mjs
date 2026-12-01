@@ -31,7 +31,7 @@ for (const mode of ['production', 'mocked']) {
       assert.deepEqual(mockModules, [], 'mock dependencies must not enter release chunks');
       await assert.rejects(access(path.join(outDir, 'mockServiceWorker.js')), { code: 'ENOENT' });
       await access(path.join(outDir, 'index.html'));
-      for (const file of ['sipeed.ico', 'manifest.webmanifest', 'input-debug.html']) {
+      for (const file of ['cec-kvm.ico', 'manifest.webmanifest', 'input-debug.html']) {
         assert.deepEqual(
           await readFile(path.join(outDir, file)),
           await readFile(path.join(webRoot, 'public', file))

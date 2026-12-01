@@ -43,6 +43,7 @@ PACKAGE_ARTIFACT_SUFFIXES = ("deb", "changes", "buildinfo")
 UPDATE_VERSION_PATTERN = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
 
 KVMCOMM_INPUT_FILES = (
+    BUILD_DIR / "myownmesh",
     BUILD_DIR / "kvm_vin",
     BUILD_DIR / "kvm_ui",
     BUILD_DIR / "nano_ocr_app",

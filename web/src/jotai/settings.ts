@@ -7,6 +7,7 @@ export const settingTabIDs = [
   'appearance',
   'screen',
   'device',
+  'mesh',
   'ai',
   'apps',
   'remoteNetwork',

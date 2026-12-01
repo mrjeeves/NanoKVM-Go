@@ -1,6 +1,9 @@
-# NanoKVM-Go
+# CEC KVM Go
 
 English | [中文](README.zh.md)
+
+For the fork's local build, packaging, and device install commands, see
+[Building NanoKVM Go](docs/BUILDING-GO.md).
 
 <div align="center">
   <br>
@@ -10,7 +13,7 @@ English | [中文](README.zh.md)
      |
     <a href="https://wiki.sipeed.com/hardware/en/kvm/NanoKVM_Go/user_guide.html">📖 User Guide</a>
      |
-    <a href="https://github.com/sipeed/NanoKVM-Go/releases/latest">💾 Firmware Download</a>
+    <a href="https://github.com/mrjeeves/NanoKVM-Go/releases">💾 CEC KVM Go Releases</a>
   </h3>
   <br>
 </div>
@@ -70,7 +73,9 @@ Go+ adds Memory Fabric and Screen Timelapse: Memory Fabric turns on-screen text 
 
 ### Supports multiple remote access options
 
-Remote access works away from home: Tailscale is built in, and you can also use ZeroTier, NetBird, frp, or Cloudflare Tunnel, with no port forwarding on your router. Video capture and input emulation happen in hardware, so the target runs no resident software; unplug the cable and the remote session ends.
+With [AllMyStuff](https://allmystuff.works/), claim the Go from a computer on the same local network, then open its captured screen and keyboard/mouse controls from Remote Control. The Go web app's AllMyStuff settings show the claim status, connected meshes, and support request approvals.
+
+The Go also supports Tailscale, ZeroTier, NetBird, frp, and Cloudflare Tunnel. Video capture and input happen in hardware, so the target needs no resident software. Unplugging the cable ends access to that target.
 
 <p align="center">
   <img src="docs/assets/readme/remote-network-en.webp" alt="The Remote Network settings page listing Tailscale, NetBird, ZeroTier, Cloudflare Tunnel, and FRP" width="400">

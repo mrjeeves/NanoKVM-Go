@@ -189,9 +189,9 @@ const nl = {
           'Kan geen verbinding maken met Wi-Fi. Controleer de netwerknaam, het wachtwoord en de Wi-Fi-status van het apparaat en probeer het opnieuw.'
       },
       title: 'Wi-Fi',
-      description: 'Wi-Fi configureren voor NanoKVM',
+      description: 'Wi-Fi configureren voor CEC KVM Go',
       submitted: {
-        title: 'Een ogenblik — NanoKVM maakt verbinding met je wifi',
+        title: 'Een ogenblik — CEC KVM Go maakt verbinding met je wifi',
         tipsTitle: 'Hoe nu verder?',
         tipSwitch: 'Je kunt je telefoon nu weer met je normale wifi verbinden.',
         tipCheck:
@@ -242,7 +242,7 @@ const nl = {
         invalid: 'Deze QR-code bevat geen bruikbare Wi-Fi-gegevens.',
         pickerUnavailable:
           "Er ging niets open? Dit aanmeldvenster kan de camera en foto's blokkeren. Open in plaats daarvan dit adres in de browser van uw telefoon:",
-        confirmTitle: 'NanoKVM verbinden met {{ssid}}?',
+        confirmTitle: 'CEC KVM Go verbinden met {{ssid}}?',
         confirmDescription:
           'Deze netwerkgegevens komen van een QR-code. Controleer ze voordat u verbinding maakt.',
         openNetwork: 'Dit netwerk heeft geen wachtwoord.',
