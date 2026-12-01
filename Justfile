@@ -44,7 +44,7 @@ setup-sdk:
 setup-app:
     docker build --platform linux/amd64 -f ci/images/armv7/Dockerfile -t "{{app-image}}" .
 
-[doc("Build the pinned USB recovery image and local ARMv7 app packages.")]
+[doc("Build the pinned USB system update image and local ARMv7 app packages.")]
 build: build-go
 
 build-go: build-image build-app

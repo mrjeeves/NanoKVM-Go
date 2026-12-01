@@ -12,14 +12,15 @@ just setup-go
 just build
 ```
 
-`just build` builds the Sipeed USB recovery image and then the Go application.
+`just build` builds the Sipeed USB-mode root filesystem update and then the
+Go application.
 Use the individual recipes to build either one separately.
 
 ## System image
 
 | Command | Output | Intended use |
 | --- | --- | --- |
-| `just build-image` | `*-recovery.img` | NanoKVM Go USB recovery |
+| `just build-image` | `*-recovery.img` | Replace the system partition in USB flashing mode |
 | `just build-image axp` | `*-axp.axp` | eMMC flashing with AXDL |
 | `just build-image sd` | `*-sd.img` | Full SD boot card |
 
