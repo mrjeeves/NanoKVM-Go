@@ -8,12 +8,13 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import * as api from '@/api/auth.ts';
 import { existToken, setToken } from '@/lib/cookie.ts';
 import * as storage from '@/lib/localstorage.ts';
-import { PRODUCT_LOGO, PRODUCT_NAME } from '@/lib/product.ts';
+import { SUPPORT_URL } from '@/lib/product.ts';
 import { isMockedDevelopment } from '@/lib/runtime-mode.ts';
 import { safeLoginRedirect } from '@/lib/safe-redirect.ts';
 import { useAuthRateLimit } from '@/hooks/useAuthRateLimit.ts';
 import { Head } from '@/components/head.tsx';
 import { LanguagePicker } from '@/components/language-picker.tsx';
+import { ProductIdentity } from '@/components/product-identity.tsx';
 
 import { Tips } from './tips.tsx';
 
@@ -313,21 +314,8 @@ export const Login = () => {
           initialValues={initialValues}
           onFinish={submit}
         >
-          <div className="flex flex-col items-center justify-center pb-4">
-            <img
-              id="logo"
-              className="size-16 object-contain"
-              src={PRODUCT_LOGO}
-              alt=""
-              onClick={(evt) => {
-                evt.preventDefault();
-                (evt.target as HTMLImageElement).classList.add('animate-spin');
-                setTimeout(() => {
-                  (evt.target as HTMLImageElement).classList.remove('animate-spin');
-                }, 1000);
-              }}
-            />
-            <h1 className="mt-3 text-xl font-semibold">{PRODUCT_NAME}</h1>
+          <div className="pb-4">
+            <ProductIdentity />
           </div>
 
           {isDirectLoginLoading ? (
@@ -420,7 +408,10 @@ export const Login = () => {
           )}
 
           {!isDirectLoginLoading && !isCodeStep && (
-            <div className="flex justify-end pb-4 text-sm">
+            <div className="flex justify-between gap-3 pb-4 text-sm">
+              <a className="text-neutral-300 hover:text-white" href={SUPPORT_URL} target="_blank" rel="noreferrer">
+                CEC Support
+              </a>
               <Tips />
             </div>
           )}

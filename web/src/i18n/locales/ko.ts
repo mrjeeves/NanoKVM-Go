@@ -185,12 +185,12 @@ const ko = {
           'Wi-Fi에 연결할 수 없습니다. 네트워크 이름, 비밀번호 및 기기의 Wi-Fi 상태를 확인한 후 다시 시도하세요.'
       },
       title: 'Wi-Fi',
-      description: 'NanoKVM Wi-Fi 설정',
+      description: 'CEC KVM Go Wi-Fi 설정',
       submitted: {
-        title: '잠시만 기다려 주세요. NanoKVM이 Wi-Fi에 연결하고 있습니다',
+        title: '잠시만 기다려 주세요. CEC KVM Go이 Wi-Fi에 연결하고 있습니다',
         tipsTitle: '다음으로 할 일',
         tipSwitch: '이제 휴대폰을 원래 Wi-Fi로 다시 연결해도 됩니다.',
-        tipCheck: '잠시 후 NanoKVM 화면에서 새 IP 주소를 확인하고 브라우저로 접속하세요.',
+        tipCheck: '잠시 후 CEC KVM Go 화면에서 새 IP 주소를 확인하고 브라우저로 접속하세요.',
         tipRetry: '한참 지나도 변화가 없다면 네트워크 이름과 비밀번호를 확인한 후 다시 시도하세요.'
       },
       invalidMode:
@@ -236,7 +236,7 @@ const ko = {
         invalid: '이 QR 코드에는 사용할 수 있는 Wi-Fi 정보가 없습니다.',
         pickerUnavailable:
           '아무것도 열리지 않나요? 이 로그인 창에서 카메라와 사진을 차단할 수 있습니다. 대신 휴대폰 브라우저에서 다음 주소를 여세요:',
-        confirmTitle: 'NanoKVM을 {{ssid}}에 연결할까요?',
+        confirmTitle: 'CEC KVM Go을 {{ssid}}에 연결할까요?',
         confirmDescription:
           '이 네트워크 정보는 QR 코드에서 가져온 것입니다. 연결하기 전에 확인하세요.',
         openNetwork: '이 네트워크에는 비밀번호가 없습니다.',

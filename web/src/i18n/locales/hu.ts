@@ -191,13 +191,13 @@ const hu = {
           'Nem sikerült csatlakozni a Wi-Fi-hez. Ellenőrizze a hálózat nevét, a jelszót és az eszköz Wi-Fi-állapotát, majd próbálja újra.'
       },
       title: 'Wi-Fi',
-      description: 'Wi-Fi konfigurálása a NanoKVM számára',
+      description: 'Wi-Fi konfigurálása a CEC KVM Go számára',
       submitted: {
-        title: 'Egy pillanat — a NanoKVM csatlakozik a Wi-Fihez',
+        title: 'Egy pillanat — a CEC KVM Go csatlakozik a Wi-Fihez',
         tipsTitle: 'Mi a következő lépés?',
         tipSwitch: 'Most már visszacsatlakoztathatja a telefont a szokásos Wi-Fi hálózatára.',
         tipCheck:
-          'Néhány pillanat múlva nézze meg a NanoKVM kijelzőjén az új IP-címet, és nyissa meg a böngészőben.',
+          'Néhány pillanat múlva nézze meg a CEC KVM Go kijelzőjén az új IP-címet, és nyissa meg a böngészőben.',
         tipRetry:
           'Ha egy idő után sem történik semmi, ellenőrizze a hálózat nevét és jelszavát, majd próbálja újra.'
       },

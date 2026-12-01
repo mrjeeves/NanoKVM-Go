@@ -188,12 +188,12 @@ const pl = {
           'Nie można połączyć się z Wi-Fi. Sprawdź nazwę sieci, hasło i stan Wi-Fi urządzenia, a następnie spróbuj ponownie.'
       },
       title: 'Wi-Fi',
-      description: 'Skonfiguruj Wi-Fi dla NanoKVM',
+      description: 'Skonfiguruj Wi-Fi dla CEC KVM Go',
       submitted: {
-        title: 'Chwilę cierpliwości — NanoKVM łączy się z Twoją siecią Wi-Fi',
+        title: 'Chwilę cierpliwości — CEC KVM Go łączy się z Twoją siecią Wi-Fi',
         tipsTitle: 'Co dalej?',
         tipSwitch: 'Możesz teraz przełączyć telefon z powrotem na swoją zwykłą sieć Wi-Fi.',
-        tipCheck: 'Za chwilę sprawdź na ekranie NanoKVM nowy adres IP i otwórz go w przeglądarce.',
+        tipCheck: 'Za chwilę sprawdź na ekranie CEC KVM Go nowy adres IP i otwórz go w przeglądarce.',
         tipRetry:
           'Jeśli po dłuższej chwili nic się nie dzieje, sprawdź nazwę sieci i hasło, a następnie spróbuj ponownie.'
       },
@@ -240,7 +240,7 @@ const pl = {
         invalid: 'Ten kod QR nie zawiera użytecznych danych Wi-Fi.',
         pickerUnavailable:
           'Nic się nie otworzyło? To okno logowania może blokować aparat i zdjęcia. Zamiast tego otwórz ten adres w przeglądarce telefonu:',
-        confirmTitle: 'Połączyć NanoKVM z {{ssid}}?',
+        confirmTitle: 'Połączyć CEC KVM Go z {{ssid}}?',
         confirmDescription: 'Te dane sieciowe pochodzą z kodu QR. Sprawdź je przed połączeniem.',
         openNetwork: 'Ta sieć nie ma hasła.',
         connectBtn: 'Połącz',

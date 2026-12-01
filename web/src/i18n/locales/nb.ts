@@ -190,9 +190,9 @@ const nb = {
           'Kunne ikke koble til Wi-Fi. Kontroller nettverksnavn, passord og enhetens Wi-Fi-status, og prøv igjen.'
       },
       title: 'Wi-Fi',
-      description: 'Konfigurer Wi-Fi for NanoKVM',
+      description: 'Konfigurer Wi-Fi for CEC KVM Go',
       submitted: {
-        title: 'Et øyeblikk — NanoKVM kobler seg til Wi-Fi-nettverket ditt',
+        title: 'Et øyeblikk — CEC KVM Go kobler seg til Wi-Fi-nettverket ditt',
         tipsTitle: 'Hva skjer nå?',
         tipSwitch: 'Du kan nå bytte telefonen tilbake til ditt vanlige Wi-Fi.',
         tipCheck:
@@ -243,7 +243,7 @@ const nb = {
         invalid: 'Denne QR-koden inneholder ikke brukbare Wi-Fi-detaljer.',
         pickerUnavailable:
           'Åpnet ingenting? Dette innloggingsvinduet kan blokkere kameraet og bilder. Åpne heller denne adressen i telefonens nettleser:',
-        confirmTitle: 'Koble NanoKVM til {{ssid}}?',
+        confirmTitle: 'Koble CEC KVM Go til {{ssid}}?',
         confirmDescription:
           'Disse nettverksdetaljene kommer fra en QR-kode. Sjekk dem før du kobler til.',
         openNetwork: 'Dette nettverket har ikke passord.',

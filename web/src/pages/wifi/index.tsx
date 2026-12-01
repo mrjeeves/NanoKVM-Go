@@ -32,6 +32,7 @@ import { getWifiPortalViewMode, setWifiPortalViewMode } from '@/lib/localstorage
 import type { WifiPortalViewMode } from '@/lib/localstorage.ts';
 import { Head } from '@/components/head.tsx';
 import { LanguagePicker } from '@/components/language-picker.tsx';
+import { ProductIdentity } from '@/components/product-identity.tsx';
 import { ButtonBase } from '@/components/ui/button-base.tsx';
 import { normalizeQrWifi, parseWifiQrText } from '@/pages/wifi/wifi-qr.ts';
 import type { QrWifi } from '@/pages/wifi/wifi-qr.ts';
@@ -124,10 +125,7 @@ function PageShell({ children, footer }: PageShellProps) {
   return (
     <div className="flex h-screen w-screen flex-col supports-[height:100dvh]:h-dvh">
       <header className="flex shrink-0 items-center justify-between gap-4 px-5 pb-2 pt-[max(1rem,env(safe-area-inset-top,0px))]">
-        <div className="flex items-center gap-2 text-neutral-100">
-          <WifiIcon size={20} aria-hidden="true" />
-          <span className="text-base font-semibold">NanoKVM</span>
-        </div>
+        <ProductIdentity compact />
         <LanguagePicker />
       </header>
 

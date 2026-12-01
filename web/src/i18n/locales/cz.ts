@@ -187,13 +187,13 @@ const cz = {
           'Nelze se připojit k Wi-Fi. Zkontrolujte název sítě, heslo a stav Wi-Fi zařízení a zkuste to znovu.'
       },
       title: 'Wi-Fi',
-      description: 'Konfigurace Wi-Fi pro NanoKVM',
+      description: 'Konfigurace Wi-Fi pro CEC KVM Go',
       submitted: {
-        title: 'Chvíli strpení — NanoKVM se připojuje k vaší Wi-Fi',
+        title: 'Chvíli strpení — CEC KVM Go se připojuje k vaší Wi-Fi',
         tipsTitle: 'Co dál?',
         tipSwitch: 'Telefon teď můžete přepnout zpět na svou běžnou Wi-Fi.',
         tipCheck:
-          'Za okamžik zkontrolujte na obrazovce NanoKVM novou IP adresu a otevřete ji v prohlížeči.',
+          'Za okamžik zkontrolujte na obrazovce CEC KVM Go novou IP adresu a otevřete ji v prohlížeči.',
         tipRetry:
           'Pokud se po chvíli nic nestane, zkontrolujte název sítě a heslo a zkuste to znovu.'
       },
@@ -240,7 +240,7 @@ const cz = {
         invalid: 'Tento QR kód neobsahuje použitelné údaje o Wi-Fi.',
         pickerUnavailable:
           'Nic se neotevřelo? Toto přihlašovací okno může blokovat fotoaparát i fotografie. Otevřete místo toho tuto adresu v prohlížeči telefonu:',
-        confirmTitle: 'Připojit NanoKVM k {{ssid}}?',
+        confirmTitle: 'Připojit CEC KVM Go k {{ssid}}?',
         confirmDescription:
           'Tyto síťové údaje pocházejí z QR kódu. Před připojením je zkontrolujte.',
         openNetwork: 'Tato síť nemá heslo.',

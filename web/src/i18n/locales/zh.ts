@@ -175,12 +175,12 @@ const zh = {
         connect: '未能连接到 Wi-Fi。请检查网络名称、密码和设备 Wi-Fi 状态后重试。'
       },
       title: 'Wi-Fi',
-      description: '配置 NanoKVM Wi-Fi 信息',
+      description: '配置 CEC KVM Go Wi-Fi 信息',
       submitted: {
-        title: '稍等片刻，NanoKVM 正在努力联网',
+        title: '稍等片刻，CEC KVM Go 正在努力联网',
         tipsTitle: '接下来可以这样做',
         tipSwitch: '手机现在可以切回原来的 Wi-Fi 了',
-        tipCheck: '稍后到 NanoKVM 的屏幕上查看新的 IP 地址，用浏览器访问它',
+        tipCheck: '稍后到 CEC KVM Go 的屏幕上查看新的 IP 地址，用浏览器访问它',
         tipRetry: '如果等了很久都没有动静，请确认网络名称和密码无误后再试一次'
       },
       invalidMode: '当前模式不支持配置网络。请先前往设备启用 Wi-Fi 配置模式。',
@@ -224,7 +224,7 @@ const zh = {
         invalid: '该二维码不包含可用的 Wi-Fi 信息。',
         pickerUnavailable:
           '相机或相册没有打开？当前登录窗口可能不允许，请在手机浏览器中打开以下地址：',
-        confirmTitle: '将 NanoKVM 连接到 {{ssid}}？',
+        confirmTitle: '将 CEC KVM Go 连接到 {{ssid}}？',
         confirmDescription: '以下网络信息来自二维码，请确认后再连接。',
         openNetwork: '该网络没有密码。',
         connectBtn: '连接',
@@ -479,6 +479,7 @@ const zh = {
     settings: {
       mesh: {
         title: 'AllMyStuff',
+        launcherDescription: '认领此 KVM、查看连接状态并批准支持请求。',
         loading: '加载中...',
         queryFailed: '获取 Mesh 状态失败',
         disabled: '设备配置中已禁用 Mesh 桥接。',

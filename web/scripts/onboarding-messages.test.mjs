@@ -128,7 +128,7 @@ test('no locale is derived from English with a spread', () => {
 test('stable technical identifiers survive translation', () => {
   for (const language of languages) {
     const messages = onboardingMessages(language);
-    assert.match(messages.prompt.title, /NanoKVM/, `${language} prompt.title keeps NanoKVM`);
+    assert.match(messages.prompt.title, /CEC KVM Go/, `${language} prompt.title uses the CEC brand`);
     assert.match(messages.steps.tools.items.script, /KVM/, `${language} tools.script keeps KVM`);
     assert.match(
       messages.steps.tools.items.terminal,

@@ -184,13 +184,13 @@ const en = {
           'Unable to connect to Wi-Fi. Check the network name, password, and device Wi-Fi status, then try again.'
       },
       title: 'Wi-Fi',
-      description: 'Configure Wi-Fi for NanoKVM',
+      description: 'Configure Wi-Fi for CEC KVM Go',
       submitted: {
-        title: 'Hang tight — NanoKVM is joining your Wi-Fi',
+        title: 'Hang tight — CEC KVM Go is joining your Wi-Fi',
         tipsTitle: 'What’s next',
         tipSwitch: 'You can switch your phone back to your usual Wi-Fi now.',
         tipCheck:
-          'In a moment, check the NanoKVM screen for its new IP address and open it in your browser.',
+          'In a moment, check the CEC KVM Go screen for its new IP address and open it in your browser.',
         tipRetry:
           'If nothing shows up after a while, double-check the network name and password, then try again.'
       },
@@ -237,7 +237,7 @@ const en = {
         invalid: 'This QR code does not contain usable Wi-Fi details.',
         pickerUnavailable:
           "Nothing opened? This sign-in window may block the camera and photos. Open this address in your phone's browser instead:",
-        confirmTitle: 'Connect NanoKVM to {{ssid}}?',
+        confirmTitle: 'Connect CEC KVM Go to {{ssid}}?',
         confirmDescription:
           'These network details came from a QR code. Check them before connecting.',
         openNetwork: 'This network has no password.',
@@ -506,6 +506,7 @@ const en = {
     settings: {
       mesh: {
         title: 'AllMyStuff',
+        launcherDescription: 'Claim this KVM, check its connection, and approve support requests.',
         loading: 'Loading...',
         queryFailed: 'Failed to get mesh status',
         disabled: 'The mesh bridge is disabled in the device configuration.',

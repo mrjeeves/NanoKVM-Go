@@ -77,7 +77,7 @@ export type OnboardingMessages = {
 const messages: Record<SupportedLanguage, OnboardingMessages> = {
   en: {
     prompt: {
-      title: 'New to NanoKVM?',
+      title: 'New to CEC KVM Go?',
       description: 'Take a one-minute tour of the menu bar.',
       start: 'Start tour',
       later: 'Later',
@@ -156,7 +156,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: 'New to NanoKVM?',
+        title: 'New to CEC KVM Go?',
         description: 'Take a one-minute tour of the menu rail.'
       },
       welcome: {
@@ -180,7 +180,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   zh: {
     prompt: {
-      title: '第一次使用 NanoKVM？',
+      title: '第一次使用 CEC KVM Go？',
       description: '花一分钟了解顶部菜单栏。',
       start: '开始导览',
       later: '稍后',
@@ -257,7 +257,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: '第一次使用 NanoKVM？',
+        title: '第一次使用 CEC KVM Go？',
         description: '花一分钟了解侧边菜单栏。'
       },
       welcome: {
@@ -281,7 +281,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   zh_tw: {
     prompt: {
-      title: '第一次使用 NanoKVM？',
+      title: '第一次使用 CEC KVM Go？',
       description: '花一分鐘認識頂端選單列。',
       start: '開始導覽',
       later: '稍後',
@@ -358,7 +358,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: '第一次使用 NanoKVM？',
+        title: '第一次使用 CEC KVM Go？',
         description: '花一分鐘認識側邊選單列。'
       },
       welcome: {
@@ -382,7 +382,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   ja: {
     prompt: {
-      title: 'NanoKVM は初めてですか？',
+      title: 'CEC KVM Go は初めてですか？',
       description: '画面上部のメニューバーを 1 分で紹介します。',
       start: 'ツアーを開始',
       later: 'あとで',
@@ -460,7 +460,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: 'NanoKVM は初めてですか？',
+        title: 'CEC KVM Go は初めてですか？',
         description: '画面端のメニューレールを 1 分で紹介します。'
       },
       welcome: {
@@ -484,7 +484,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   ko: {
     prompt: {
-      title: 'NanoKVM이 처음이신가요?',
+      title: 'CEC KVM Go이 처음이신가요?',
       description: '화면 상단의 메뉴 바를 1분 만에 둘러보세요.',
       start: '투어 시작',
       later: '나중에',
@@ -563,7 +563,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: 'NanoKVM이 처음이신가요?',
+        title: 'CEC KVM Go이 처음이신가요?',
         description: '화면 가장자리의 메뉴 레일을 1분 만에 둘러보세요.'
       },
       welcome: {
@@ -587,7 +587,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   de: {
     prompt: {
-      title: 'Neu bei NanoKVM?',
+      title: 'Neu bei CEC KVM Go?',
       description: 'Machen Sie in einer Minute eine Tour durch die Menüleiste.',
       start: 'Tour starten',
       later: 'Später',
@@ -669,7 +669,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: 'Neu bei NanoKVM?',
+        title: 'Neu bei CEC KVM Go?',
         description: 'Machen Sie in einer Minute eine Tour durch die Menüleiste am Bildschirmrand.'
       },
       welcome: {
@@ -693,7 +693,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   fr: {
     prompt: {
-      title: 'Nouveau sur NanoKVM ?',
+      title: 'Nouveau sur CEC KVM Go ?',
       description: "Faites le tour d'une minute de la barre de menu.",
       start: 'Commencer',
       later: 'Plus tard',
@@ -775,7 +775,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: 'Nouveau sur NanoKVM ?',
+        title: 'Nouveau sur CEC KVM Go ?',
         description: "Faites le tour d'une minute de la barre de menu latérale."
       },
       welcome: {
@@ -799,7 +799,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   es: {
     prompt: {
-      title: '¿Nuevo en NanoKVM?',
+      title: '¿Nuevo en CEC KVM Go?',
       description: 'Haz un recorrido de un minuto por la barra de menú.',
       start: 'Empezar',
       later: 'Más tarde',
@@ -879,7 +879,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: '¿Nuevo en NanoKVM?',
+        title: '¿Nuevo en CEC KVM Go?',
         description: 'Haz un recorrido de un minuto por la barra de menú lateral.'
       },
       welcome: {
@@ -903,7 +903,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   it: {
     prompt: {
-      title: 'Prima volta su NanoKVM?',
+      title: 'Prima volta su CEC KVM Go?',
       description: 'Fai un giro di un minuto della barra dei menu.',
       start: 'Avvia il tour',
       later: 'Più tardi',
@@ -985,7 +985,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: 'Prima volta su NanoKVM?',
+        title: 'Prima volta su CEC KVM Go?',
         description: 'Fai un giro di un minuto della barra dei menu laterale.'
       },
       welcome: {
@@ -1009,7 +1009,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   nl: {
     prompt: {
-      title: 'Nieuw bij NanoKVM?',
+      title: 'Nieuw bij CEC KVM Go?',
       description: 'Maak een rondleiding van één minuut over de menubalk.',
       start: 'Start de tour',
       later: 'Later',
@@ -1088,7 +1088,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: 'Nieuw bij NanoKVM?',
+        title: 'Nieuw bij CEC KVM Go?',
         description: 'Maak een rondleiding van één minuut over de menubalk aan de zijkant.'
       },
       welcome: {
@@ -1112,7 +1112,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   pl: {
     prompt: {
-      title: 'Pierwszy raz z NanoKVM?',
+      title: 'Pierwszy raz z CEC KVM Go?',
       description: 'Zrób minutową wycieczkę po pasku menu.',
       start: 'Rozpocznij',
       later: 'Później',
@@ -1192,7 +1192,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: 'Pierwszy raz z NanoKVM?',
+        title: 'Pierwszy raz z CEC KVM Go?',
         description: 'Zrób minutową wycieczkę po bocznym pasku menu.'
       },
       welcome: {
@@ -1216,7 +1216,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   ru: {
     prompt: {
-      title: 'Впервые в NanoKVM?',
+      title: 'Впервые в CEC KVM Go?',
       description: 'Минутный тур по панели меню.',
       start: 'Начать тур',
       later: 'Позже',
@@ -1296,7 +1296,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: 'Впервые в NanoKVM?',
+        title: 'Впервые в CEC KVM Go?',
         description: 'Минутный тур по боковой панели меню.'
       },
       welcome: {
@@ -1320,7 +1320,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   uk: {
     prompt: {
-      title: 'Вперше в NanoKVM?',
+      title: 'Вперше в CEC KVM Go?',
       description: 'Хвилинний тур рядком меню.',
       start: 'Почати тур',
       later: 'Пізніше',
@@ -1401,7 +1401,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: 'Вперше в NanoKVM?',
+        title: 'Вперше в CEC KVM Go?',
         description: 'Хвилинний тур боковою панеллю меню.'
       },
       welcome: {
@@ -1425,7 +1425,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   cz: {
     prompt: {
-      title: 'Poprvé v NanoKVM?',
+      title: 'Poprvé v CEC KVM Go?',
       description: 'Projděte si minutovou prohlídku lišty nabídek.',
       start: 'Spustit prohlídku',
       later: 'Později',
@@ -1505,7 +1505,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: 'Poprvé v NanoKVM?',
+        title: 'Poprvé v CEC KVM Go?',
         description: 'Projděte si minutovou prohlídku boční lišty nabídek.'
       },
       welcome: {
@@ -1529,7 +1529,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   da: {
     prompt: {
-      title: 'Ny til NanoKVM?',
+      title: 'Ny til CEC KVM Go?',
       description: 'Tag et minuts rundvisning på menulinjen.',
       start: 'Start rundvisning',
       later: 'Senere',
@@ -1609,7 +1609,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: 'Ny til NanoKVM?',
+        title: 'Ny til CEC KVM Go?',
         description: 'Tag et minuts rundvisning på menulinjen i siden.'
       },
       welcome: {
@@ -1633,7 +1633,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   hu: {
     prompt: {
-      title: 'Először használja a NanoKVM-et?',
+      title: 'Először használja a CEC KVM Go-et?',
       description: 'Tekintsen meg egy egyperces bemutatót a menüsorról.',
       start: 'Bemutató indítása',
       later: 'Később',
@@ -1714,7 +1714,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: 'Először használja a NanoKVM-et?',
+        title: 'Először használja a CEC KVM Go-et?',
         description: 'Tekintsen meg egy egyperces bemutatót az oldalsó menüsorról.'
       },
       welcome: {
@@ -1738,7 +1738,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   id: {
     prompt: {
-      title: 'Baru di NanoKVM?',
+      title: 'Baru di CEC KVM Go?',
       description: 'Ikuti tur satu menit bilah menu.',
       start: 'Mulai tur',
       later: 'Nanti',
@@ -1818,7 +1818,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: 'Baru di NanoKVM?',
+        title: 'Baru di CEC KVM Go?',
         description: 'Ikuti tur satu menit bilah menu di tepi layar.'
       },
       welcome: {
@@ -1842,7 +1842,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   nb: {
     prompt: {
-      title: 'Ny til NanoKVM?',
+      title: 'Ny til CEC KVM Go?',
       description: 'Ta en minutts omvisning på menylinjen.',
       start: 'Start omvisning',
       later: 'Senere',
@@ -1922,7 +1922,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: 'Ny til NanoKVM?',
+        title: 'Ny til CEC KVM Go?',
         description: 'Ta en minutts omvisning på menylinjen i kanten.'
       },
       welcome: {
@@ -1946,7 +1946,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   th: {
     prompt: {
-      title: 'ใช้ NanoKVM ครั้งแรกไหม',
+      title: 'ใช้ CEC KVM Go ครั้งแรกไหม',
       description: 'ใช้เวลาหนึ่งนาทีทำความรู้จักแถบเมนู',
       start: 'เริ่มทัวร์',
       later: 'ภายหลัง',
@@ -2025,7 +2025,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: 'ใช้ NanoKVM ครั้งแรกไหม',
+        title: 'ใช้ CEC KVM Go ครั้งแรกไหม',
         description: 'ใช้เวลาหนึ่งนาทีทำความรู้จักแถบเมนูด้านข้าง'
       },
       welcome: {
@@ -2049,7 +2049,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
   },
   vi: {
     prompt: {
-      title: 'Lần đầu dùng NanoKVM?',
+      title: 'Lần đầu dùng CEC KVM Go?',
       description: 'Dành một phút khám phá thanh trình đơn.',
       start: 'Bắt đầu',
       later: 'Để sau',
@@ -2128,7 +2128,7 @@ const messages: Record<SupportedLanguage, OnboardingMessages> = {
     },
     mobile: {
       prompt: {
-        title: 'Lần đầu dùng NanoKVM?',
+        title: 'Lần đầu dùng CEC KVM Go?',
         description: 'Dành một phút khám phá thanh trình đơn cạnh màn hình.'
       },
       welcome: {

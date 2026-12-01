@@ -189,13 +189,13 @@ const ja = {
           'Wi-Fi に接続できません。ネットワーク名、パスワード、デバイスの Wi-Fi 状態を確認してから、もう一度お試しください。'
       },
       title: 'Wi-Fi',
-      description: 'NanoKVM の Wi-Fi を構成する',
+      description: 'CEC KVM Go の Wi-Fi を構成する',
       submitted: {
-        title: '少々お待ちください。NanoKVM が Wi-Fi に接続しています',
+        title: '少々お待ちください。CEC KVM Go が Wi-Fi に接続しています',
         tipsTitle: '次にすること',
         tipSwitch: 'スマートフォンは元の Wi-Fi に戻して大丈夫です。',
         tipCheck:
-          'しばらくしたら NanoKVM の画面で新しい IP アドレスを確認し、ブラウザで開いてください。',
+          'しばらくしたら CEC KVM Go の画面で新しい IP アドレスを確認し、ブラウザで開いてください。',
         tipRetry:
           'いつまでも変化がない場合は、ネットワーク名とパスワードを確認してもう一度お試しください。'
       },
@@ -242,7 +242,7 @@ const ja = {
         invalid: 'この QR コードには利用可能な Wi-Fi 情報が含まれていません。',
         pickerUnavailable:
           '何も開きませんか?このサインイン画面ではカメラや写真がブロックされている可能性があります。代わりにスマートフォンのブラウザで次のアドレスを開いてください:',
-        confirmTitle: 'NanoKVM を {{ssid}} に接続しますか?',
+        confirmTitle: 'CEC KVM Go を {{ssid}} に接続しますか?',
         confirmDescription:
           'このネットワーク情報は QR コードから取得されました。接続する前に確認してください。',
         openNetwork: 'このネットワークにはパスワードがありません。',
