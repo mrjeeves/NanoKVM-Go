@@ -1,15 +1,15 @@
 import { GithubOutlined } from '@ant-design/icons';
-import { BookOpenIcon, DownloadIcon, MessageCircleQuestionIcon, WaypointsIcon } from 'lucide-react';
+import { BookOpenIcon, DownloadIcon, MessageCircleQuestionIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
-import { ALLMYSTUFF_URL, REPOSITORY_URL, SUPPORT_URL } from '@/lib/product.ts';
+import { REPOSITORY_URL, SUPPORT_URL } from '@/lib/product.ts';
 
 export const Community = () => {
   const { t } = useTranslation();
 
   const communities = [
     {
-      name: 'Hardware guide',
+      name: 'Document',
       icon: <BookOpenIcon size={24} />,
       url: 'https://wiki.sipeed.com/nanokvmgo'
     },
@@ -19,12 +19,7 @@ export const Community = () => {
       url: REPOSITORY_URL
     },
     {
-      name: 'AllMyStuff',
-      icon: <WaypointsIcon size={24} />,
-      url: ALLMYSTUFF_URL
-    },
-    {
-      name: 'CEC Support',
+      name: 'Desktop App',
       icon: <DownloadIcon size={24} />,
       url: SUPPORT_URL
     },

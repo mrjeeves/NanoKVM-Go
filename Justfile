@@ -82,12 +82,12 @@ fetch version="latest":
 install device version="latest":
     bash scripts/app-artifacts.sh install {{quote(version)}} {{quote(device)}}
 
-[doc("Install locally built Debian packages on a Go device over SSH.")]
-deploy device:
-    bash scripts/app-artifacts.sh deploy {{quote(device)}}
+[doc("Build and install the current Go app over SSH, or reuse an explicit package directory.")]
+deploy device package-dir="":
+    bash scripts/app-artifacts.sh deploy {{quote(device)}} {{quote(package-dir)}}
 
 verify device:
-    ssh -- {{quote(device)}} 'dpkg-query -W kvmcomm nanokvm-go'
+    bash scripts/app-artifacts.sh verify {{quote(device)}}
 
 reboot device:
     ssh -- {{quote(device)}} 'sudo reboot'

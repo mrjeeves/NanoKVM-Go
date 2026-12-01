@@ -275,15 +275,15 @@ test('ships the standalone manifest and CEC favicon without an explicit home-scr
   assert.equal(manifest.start_url, '/');
   assert.equal(manifest.scope, '/');
   assert.equal(manifest.display, 'standalone');
-  assert.equal(manifest.background_color, '#000000');
-  assert.equal(manifest.theme_color, '#000000');
+  assert.equal(manifest.background_color, '#070711');
+  assert.equal(manifest.theme_color, '#070711');
   assert.equal('icons' in manifest, false);
 
   assert.match(html, /<link rel="manifest" href="\/manifest\.webmanifest" \/>/);
   assert.doesNotMatch(html, /apple-touch-icon/);
-  assert.match(html, /<link rel="icon" type="image\/png" href="\/cec-logo\.png" \/>/);
+  assert.match(html, /<link rel="icon" type="image\/x-icon" href="\/cec-kvm\.ico" \/>/);
   assert.match(html, /<meta name="apple-mobile-web-app-capable" content="yes" \/>/);
   assert.match(html, /<meta name="apple-mobile-web-app-status-bar-style" content="black" \/>/);
-  assert.match(html, /<meta name="theme-color" content="#000000" \/>/);
-  assert.equal(fs.existsSync(path.join(webRoot, 'public/cec-logo.png')), true);
+  assert.match(html, /<meta name="theme-color" content="#070711" \/>/);
+  assert.equal(fs.existsSync(path.join(webRoot, 'public/cec-kvm.ico')), true);
 });

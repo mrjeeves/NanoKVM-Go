@@ -9,6 +9,19 @@ import { router } from './router';
 
 const themeConfig = {
   algorithm: theme.darkAlgorithm,
+  // Shared with the Pro web console's AllMyStuff theme.
+  token: {
+    colorPrimary: '#f11ea1',
+    colorInfo: '#f11ea1',
+    colorLink: '#ff77c2',
+    colorSuccess: '#5edb81',
+    colorWarning: '#efac44',
+    colorError: '#fd617a',
+    colorBgBase: '#070711',
+    colorTextBase: '#e7e7f0',
+    borderRadius: 10,
+    fontFamily: 'var(--ams-font)'
+  },
   components: {
     Collapse: {
       headerPadding: 0,

@@ -44,10 +44,14 @@ Use Sipeed's documentation for flashing and device boot verification.
 
 `just build-app` reuses the pinned ARMv7 environment and builds all components,
 the web UI, and the `kvmcomm` and `nanokvm-go` Debian packages under `build/`.
-`just build-server` and `just build-web` build just those components. Install
-the two local packages on a booted unit with `just deploy user@device`, or use
-`just install user@device VERSION` to fetch and verify a published pair before
-installation. `just verify user@device` reports the installed versions.
+`just build-server` and `just build-web` build just those components.
+`just deploy device` builds and installs the current checkout over SSH as root.
+Use `just deploy user@device` for a different account with sudo, or pass an
+explicit package directory to reuse a pair you already built. Use
+`just install user@device VERSION` to fetch and verify a published pair.
+The installer configures both packages before restarting services and verifies
+that the running KVM server uses the installed web bundle. `just verify device`
+reports the installed versions and service status.
 
 For a signed app release, prepare matching Debian changelog versions and run
 `just release VERSION` after the commit passes CI on main. This uses the

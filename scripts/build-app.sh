@@ -22,6 +22,9 @@ docker run --rm --platform linux/amd64 \
   "nanokvm-go-app:$tag" bash -euo pipefail -c '
     trap '\''chown -R "$HOST_UID:$HOST_GID" /workspace'\'' EXIT
     git config --global --add safe.directory /workspace
+    if [[ "$BUILD_MODE" != server ]]; then
+      pnpm --dir web install --frozen-lockfile
+    fi
     case "$BUILD_MODE" in
       web) python3 build.py web ;;
       server)
