@@ -1,3 +1,11 @@
+nanokvm-go (0.1.1) unstable; urgency=medium
+
+  * Prepare the configuration directory before the factory conversion starts
+    the server and generates its TLS certificate.
+  * Use prebuilt OpenCV from the ARMv7 toolchain image for CI packaging.
+
+ -- Chris Paul <cpjeeves@gmail.com>  Thu, 03 Dec 2026 12:45:02 -0600
+
 nanokvm-go (0.1.0) unstable; urgency=medium
 
   * First CEC KVM Go release, based on Sipeed NanoKVM-Go 0.2.7.

@@ -2,6 +2,12 @@
 
 Notable changes to CEC KVM Go and its upstream NanoKVM-Go base.
 
+## CEC KVM Go 0.1.1 - 2026-12-03
+
+- Bundle MyOwnMesh 0.3.22 with WebRTC receiver queue, connection recovery, and heartbeat fixes.
+- Complete in-place conversion of factory NanoKVM Go devices, including service startup, update keyring verification, and default USB disk setup. An interrupted disk setup can resume on the next install.
+- Reuse OpenCV from the ARMv7 build image to shorten firmware packaging.
+
 ## CEC KVM Go 0.1.0 - 2026-12-01
 
 - First CEC KVM Go release, based on Sipeed NanoKVM-Go 0.2.7.
