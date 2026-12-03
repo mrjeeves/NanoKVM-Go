@@ -60,28 +60,23 @@ clean_target() {
     rm -rf conan
 }
 
-build_opencv() {
-    cmake -S "$PROJECT_PATH/cmake/opencv" \
-        -B "$PROJECT_PATH/.cache/opencv-build" \
-        -DCMAKE_TOOLCHAIN_FILE="$PROJECT_PATH/conan/conan_toolchain.cmake" \
-        -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_INSTALL_PREFIX="$PROJECT_PATH/prefix/opencv" \
-        -DFETCHCONTENT_BASE_DIR="$PROJECT_PATH/.cache/opencv" \
-        -DCMAKE_CXX_FLAGS_RELEASE="-Os -ffunction-sections -fdata-sections" \
-        -DCMAKE_C_FLAGS_RELEASE="-Os -ffunction-sections -fdata-sections" || return
-    cmake --build "$PROJECT_PATH/.cache/opencv-build" \
-        --parallel "$(nproc)" || return
-    cmake --install "$PROJECT_PATH/.cache/opencv-build"
-}
-
 __build_target() {
     cd "$PROJECT_PATH" || return
     source conan/conanbuild.sh || return
-    build_opencv || return
+    local opencv_prefix="${NANOKVM_OPENCV_PREFIX:-$PROJECT_PATH/prefix/opencv}"
+    local opencv_config="$opencv_prefix/lib/cmake/opencv4"
+    if [ -z "${NANOKVM_OPENCV_PREFIX:-}" ]; then
+        bash "$PROJECT_PATH/cmake/opencv/build.sh" "$opencv_prefix" || return
+    elif [ -s "$opencv_config/OpenCVConfig.cmake" ]; then
+        echo "[INFO] Using prebuilt OpenCV from $opencv_prefix"
+    else
+        echo "[ERROR] OpenCV configuration missing at $opencv_config" >&2
+        return 1
+    fi
     mkdir -p "$PROJECT_PATH/build" || return
     cd "$PROJECT_PATH/build" || return
     cmake .. -DCMAKE_TOOLCHAIN_FILE=../conan/conan_toolchain.cmake \
-        -DOCR_OPENCV_DIR="$PROJECT_PATH/prefix/opencv/lib/cmake/opencv4" \
+        -DOCR_OPENCV_DIR="$opencv_config" \
         -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
         -DCMAKE_CXX_FLAGS_RELEASE="-Os -ffunction-sections -fdata-sections" \

@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """Derive the content-addressed tag of the ARMv7 CI build image.
 
-The ARMv7 image bakes a Conan cache built from the component recipes, and the
-release build runs with `conan remote disable conancenter`. A dependency that
-is not in that baked cache therefore cannot be fetched at build time. The tag
-ties a published image to the recipes it was baked from, so it is derived from
-those recipes instead of being typed by hand: CI pulls the image with this tag
-when it exists and builds it otherwise.
+The ARMv7 image includes the component Conan cache and prebuilt OpenCV for OCR.
+The release build runs with `conan remote disable conancenter`. CI derives the
+image tag from the toolchain and dependency recipes, then pulls the matching
+image when it exists and builds it otherwise.
 
 Boundary worth knowing: the tag covers the image recipe and the component
 recipes, not the `conan install` flags that */builder.sh passes at release
@@ -29,9 +27,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DOCKERFILE = Path("ci/images/armv7/Dockerfile")
 
-# Every file whose content ends up inside the baked Conan cache: the recipe for
-# the image itself plus everything it COPYs in. Keeping this list in sync with
-# the Dockerfile is enforced below rather than trusted.
+# The image recipe and the build-context files it copies. The guard below
+# checks that every copied file is represented in the tag.
 HASHED_INPUTS = (
     # Must stay first and must stay present: assert_inputs_cover_dockerfile()
     # reads the Dockerfile to check the rest, and cannot vouch for the
@@ -44,6 +41,8 @@ HASHED_INPUTS = (
     Path("kvm_vin/conanfile.py"),
     Path("kvm_ui/conanfile.py"),
     Path("nano_ocr/conanfile.py"),
+    Path("nano_ocr/cmake/opencv/CMakeLists.txt"),
+    Path("nano_ocr/cmake/opencv/build.sh"),
 )
 
 TAG_PREFIX = "img-"
