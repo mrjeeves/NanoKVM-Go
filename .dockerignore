@@ -33,3 +33,9 @@ kvm_ui/*
 !nano_ocr/
 nano_ocr/*
 !nano_ocr/conanfile.py
+!nano_ocr/cmake/
+nano_ocr/cmake/*
+!nano_ocr/cmake/opencv/
+nano_ocr/cmake/opencv/*
+!nano_ocr/cmake/opencv/CMakeLists.txt
+!nano_ocr/cmake/opencv/build.sh

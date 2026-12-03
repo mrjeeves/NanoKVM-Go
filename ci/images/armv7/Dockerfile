@@ -191,9 +191,11 @@ COPY libkvm/conanfile.py /tmp/nanokvm-go/libkvm/conanfile.py
 COPY kvm_vin/conanfile.py /tmp/nanokvm-go/kvm_vin/conanfile.py
 COPY kvm_ui/conanfile.py /tmp/nanokvm-go/kvm_ui/conanfile.py
 COPY nano_ocr/conanfile.py /tmp/nanokvm-go/nano_ocr/conanfile.py
+COPY nano_ocr/cmake/opencv/CMakeLists.txt nano_ocr/cmake/opencv/build.sh \
+     /tmp/nanokvm-go/nano_ocr/cmake/opencv/
 
-# Prime Conan's source cache with the verified upstream fmt archive. A cold CI
-# run received bytes that did not match the recipe's SHA through Conan's download.
+# Prime Conan's source cache with the verified fmt archive, then build the
+# pinned OpenCV libraries with the same ARMv7 toolchain as OCR.
 RUN set -eux; \
     source_cache="$(mktemp -d)"; \
     trap 'rm -rf "${source_cache}"' EXIT; \
@@ -234,13 +236,17 @@ RUN set -eux; \
     conan install /tmp/nanokvm-go/kvm_ui \
         --build=never --no-remote \
         --profile:build=default --profile:host="${profile}"; \
-    conan install /tmp/nanokvm-go/nano_ocr \
-        --build=never --no-remote \
-        --profile:build=default --profile:host="${profile}" \
-        --settings:host compiler.libcxx=libstdc++11 \
-        --options:host 'libcurl/*:shared=True'; \
+    (cd /tmp/nanokvm-go/nano_ocr; \
+        conan install . --build=never --no-remote \
+            --profile:build=default --profile:host="${profile}" \
+            --settings:host compiler.libcxx=libstdc++11 \
+            --options:host 'libcurl/*:shared=True'; \
+        bash -c 'source conan/conanbuild.sh && bash cmake/opencv/build.sh /opt/ci/armv7-opencv'); \
+    test -s /opt/ci/armv7-opencv/lib/cmake/opencv4/OpenCVConfig.cmake; \
     rm -rf /tmp/nanokvm-go; \
     test -f "${CONAN_HOME}/profiles/default"
+
+ENV NANOKVM_OPENCV_PREFIX=/opt/ci/armv7-opencv
 
 WORKDIR /workspace
 
