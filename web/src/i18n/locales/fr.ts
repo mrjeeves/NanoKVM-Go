@@ -310,6 +310,15 @@ const fr = {
       disconnected: 'Le microphone a été déconnecté et sa transmission a été désactivée.'
     },
     power: {
+      signals: {
+        title: 'Signaux d’alimentation de l’ordinateur',
+        sensor: 'Capteur',
+        connected: 'Connecté',
+        disconnected: 'Non connecté',
+        error: 'Erreur de lecture',
+        unavailable: 'Indisponible',
+        inactive: 'Inactif'
+      },
       title: 'Alimentation',
       showConfirm: 'Demande de confirmation',
       showConfirmTip: 'Les opérations d’alimentation nécessitent une confirmation supplémentaire',

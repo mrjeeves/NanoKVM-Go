@@ -310,6 +310,15 @@ const es = {
       disconnected: 'El micrófono se desconectó y se desactivó su transmisión.'
     },
     power: {
+      signals: {
+        title: 'Señales de alimentación del equipo',
+        sensor: 'Sensor',
+        connected: 'Conectado',
+        disconnected: 'No conectado',
+        error: 'Error de lectura',
+        unavailable: 'No disponible',
+        inactive: 'Inactivo'
+      },
       title: 'Encender / Apagar',
       showConfirm: 'Confirmación',
       showConfirmTip: 'Las operaciones de encendido requieren una confirmación adicional',

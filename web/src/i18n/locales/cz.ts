@@ -305,6 +305,15 @@ const cz = {
       disconnected: 'Mikrofon byl odpojen, proto byl jeho přenos vypnut.'
     },
     power: {
+      signals: {
+        title: 'Signály napájení počítače',
+        sensor: 'Snímač',
+        connected: 'Připojeno',
+        disconnected: 'Nepřipojeno',
+        error: 'Chyba čtení',
+        unavailable: 'Nedostupné',
+        inactive: 'Neaktivní'
+      },
       title: 'Napájení',
       showConfirm: 'Potvrzení',
       showConfirmTip: 'Operace napájení vyžadují další potvrzení',

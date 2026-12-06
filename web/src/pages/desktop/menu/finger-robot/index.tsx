@@ -8,6 +8,7 @@ import * as api from '@/api/vm.ts';
 import type { FingerRobotArm, FingerRobotConfig, FingerRobotSpeed } from '@/api/vm.ts';
 import { useProtectionChallengeGate } from '@/hooks/useProtectionChallengeGate.tsx';
 import { MenuItem } from '@/components/menu-item.tsx';
+import { HostPowerInputs, useHostPower } from '@/components/host-power-inputs.tsx';
 
 import {
   armImageMap,
@@ -74,6 +75,7 @@ function fingerRobotErrorText(error: FingerRobotError, text: FingerRobotText): s
 
 export const FingerRobot = () => {
   const { t, i18n } = useTranslation();
+  const { power, powered, refresh: refreshHostPower } = useHostPower();
   const text = useMemo(
     () => getFingerRobotText(i18n.resolvedLanguage ?? i18n.language),
     [i18n.language, i18n.resolvedLanguage]
@@ -626,7 +628,7 @@ export const FingerRobot = () => {
     replaceArmPending ||
     data?.status.running;
   const icon = (
-    <div className="h-[18px] w-[18px] text-neutral-300 hover:text-white">
+    <div className={clsx('h-[18px] w-[18px]', powered ? 'text-green-600' : 'text-neutral-300 hover:text-white')}>
       {iconBusy ? <LoaderCircleIcon className="animate-spin" size={18} /> : <HandIcon size={18} />}
     </div>
   );
@@ -844,12 +846,16 @@ export const FingerRobot = () => {
   return (
     <MenuItem
       title={text.title}
+      tooltip={<HostPowerInputs signals={power?.signals} />}
+      onTooltipOpen={() => void refreshHostPower()}
       icon={icon}
       content={content}
       fresh
       onOpenChange={(open) => {
         setPanelOpen(open);
-        if (open) void refresh(true);
+        if (open) {
+          void refresh(true);
+        }
       }}
     />
   );

@@ -308,6 +308,15 @@ const da = {
       disconnected: 'Mikrofonen blev afbrudt, så mikrofonoverførslen er blevet deaktiveret.'
     },
     power: {
+      signals: {
+        title: 'Computerens strømsignaler',
+        sensor: 'Sensor',
+        connected: 'Tilsluttet',
+        disconnected: 'Ikke tilsluttet',
+        error: 'Læsefejl',
+        unavailable: 'Utilgængelig',
+        inactive: 'Inaktiv'
+      },
       title: 'Tænd/sluk-knap',
       showConfirm: 'Bekræftelse',
       showConfirmTip: 'Strømhandlinger kræver en ekstra bekræftelse',

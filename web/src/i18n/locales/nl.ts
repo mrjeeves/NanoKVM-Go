@@ -310,6 +310,15 @@ const nl = {
         'De microfoon is losgekoppeld, waardoor de microfoonoverdracht is uitgeschakeld.'
     },
     power: {
+      signals: {
+        title: 'Voedingssignalen van de computer',
+        sensor: 'Sensor',
+        connected: 'Verbonden',
+        disconnected: 'Niet verbonden',
+        error: 'Leesfout',
+        unavailable: 'Niet beschikbaar',
+        inactive: 'Inactief'
+      },
       title: 'Aan/uit',
       showConfirm: 'Bevestiging',
       showConfirmTip: 'Aan/uit-acties vereisen een extra bevestiging',

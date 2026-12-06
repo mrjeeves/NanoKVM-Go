@@ -308,6 +308,15 @@ const id = {
       disconnected: 'Mikrofon terputus sehingga transmisi mikrofon telah dinonaktifkan.'
     },
     power: {
+      signals: {
+        title: 'Sinyal daya komputer',
+        sensor: 'Sensor',
+        connected: 'Terhubung',
+        disconnected: 'Tidak terhubung',
+        error: 'Kesalahan baca',
+        unavailable: 'Tidak tersedia',
+        inactive: 'Tidak aktif'
+      },
       title: 'Daya',
       showConfirm: 'Konfirmasi',
       showConfirmTip: 'Operasi daya memerlukan konfirmasi tambahan',
