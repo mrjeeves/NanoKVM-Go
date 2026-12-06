@@ -308,6 +308,15 @@ const nb = {
       disconnected: 'Mikrofonen ble koblet fra, og mikrofonoverføringen er deaktivert.'
     },
     power: {
+      signals: {
+        title: 'Datamaskinens strømsignaler',
+        sensor: 'Sensor',
+        connected: 'Tilkoblet',
+        disconnected: 'Ikke tilkoblet',
+        error: 'Lesefeil',
+        unavailable: 'Utilgjengelig',
+        inactive: 'Inaktiv'
+      },
       title: 'På-knapp',
       showConfirm: 'Bekreftelse',
       showConfirmTip: 'Strømhandlinger krever en ekstra bekreftelse',

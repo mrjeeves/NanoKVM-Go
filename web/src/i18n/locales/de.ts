@@ -312,6 +312,15 @@ const de = {
       disconnected: 'Das Mikrofon wurde getrennt. Die Mikrofonübertragung wurde deaktiviert.'
     },
     power: {
+      signals: {
+        title: 'Stromsignale des Computers',
+        sensor: 'Sensor',
+        connected: 'Verbunden',
+        disconnected: 'Nicht verbunden',
+        error: 'Lesefehler',
+        unavailable: 'Nicht verfügbar',
+        inactive: 'Inaktiv'
+      },
       title: 'Stromversorgung',
       showConfirm: 'Bestätigung',
       showConfirmTip: 'Diese Aktionen benötigen eine zusätzliche Bestätigung',

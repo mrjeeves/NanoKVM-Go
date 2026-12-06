@@ -310,6 +310,15 @@ const hu = {
       disconnected: 'A mikrofont leválasztották, ezért a mikrofon átvitele kikapcsolt.'
     },
     power: {
+      signals: {
+        title: 'A számítógép tápellátási jelei',
+        sensor: 'Érzékelő',
+        connected: 'Csatlakoztatva',
+        disconnected: 'Nincs csatlakoztatva',
+        error: 'Olvasási hiba',
+        unavailable: 'Nem érhető el',
+        inactive: 'Inaktív'
+      },
       title: 'Bekapcsolás',
       showConfirm: 'Megerősítés',
       showConfirmTip: 'A bekapcsolási műveletekhez külön megerősítés szükséges',

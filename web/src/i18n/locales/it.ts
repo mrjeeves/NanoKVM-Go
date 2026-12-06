@@ -307,6 +307,15 @@ const it = {
       disconnected: 'Il microfono è stato disconnesso e la trasmissione è stata disattivata.'
     },
     power: {
+      signals: {
+        title: 'Segnali di alimentazione del computer',
+        sensor: 'Sensore',
+        connected: 'Connesso',
+        disconnected: 'Non connesso',
+        error: 'Errore di lettura',
+        unavailable: 'Non disponibile',
+        inactive: 'Inattivo'
+      },
       title: 'Accensione',
       showConfirm: 'Conferma',
       showConfirmTip: 'Le operazioni di accensione richiedono una conferma aggiuntiva',

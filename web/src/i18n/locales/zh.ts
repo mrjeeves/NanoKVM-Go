@@ -283,6 +283,15 @@ const zh = {
       disconnected: '控制端麦克风已断开，麦克风功能已关闭'
     },
     power: {
+      signals: {
+        title: '主机电源信号',
+        sensor: '传感器',
+        connected: '已连接',
+        disconnected: '未连接',
+        error: '读取错误',
+        unavailable: '不可用',
+        inactive: '未激活'
+      },
       title: '电源',
       showConfirm: '显示确认框',
       showConfirmTip: '电源操作需要二次确认',

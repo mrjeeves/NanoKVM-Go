@@ -308,6 +308,15 @@ const ja = {
       disconnected: 'マイクが切断されたため、マイクの送信を停止しました。'
     },
     power: {
+      signals: {
+        title: '接続先PCの電源信号',
+        sensor: 'センサー',
+        connected: '接続済み',
+        disconnected: '未接続',
+        error: '読み取りエラー',
+        unavailable: '利用不可',
+        inactive: '非アクティブ'
+      },
       title: '電源',
       showConfirm: '確認',
       showConfirmTip: '電源操作には追加の確認が必要です',

@@ -301,6 +301,15 @@ const vi = {
       disconnected: 'Micrô đã bị ngắt kết nối nên việc truyền âm thanh từ micrô đã bị tắt.'
     },
     power: {
+      signals: {
+        title: 'Tín hiệu nguồn của máy tính',
+        sensor: 'Cảm biến',
+        connected: 'Đã kết nối',
+        disconnected: 'Chưa kết nối',
+        error: 'Lỗi đọc',
+        unavailable: 'Không khả dụng',
+        inactive: 'Không hoạt động'
+      },
       title: 'Nguồn',
       showConfirm: 'Xác nhận',
       showConfirmTip: 'Thao tác nguồn cần xác nhận thêm',

@@ -284,6 +284,15 @@ const zh_tw = {
       disconnected: '控制端麥克風已中斷連線，麥克風功能已關閉'
     },
     power: {
+      signals: {
+        title: '主機電源訊號',
+        sensor: '感測器',
+        connected: '已連接',
+        disconnected: '未連接',
+        error: '讀取錯誤',
+        unavailable: '無法使用',
+        inactive: '未啟用'
+      },
       title: '電源',
       showConfirm: '顯示確認框',
       showConfirmTip: '電源操作需要二次確認',

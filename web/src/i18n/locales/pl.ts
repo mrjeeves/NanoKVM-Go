@@ -305,6 +305,15 @@ const pl = {
       disconnected: 'Mikrofon został odłączony, więc transmisja z mikrofonu została wyłączona.'
     },
     power: {
+      signals: {
+        title: 'Sygnały zasilania komputera',
+        sensor: 'Czujnik',
+        connected: 'Połączono',
+        disconnected: 'Brak połączenia',
+        error: 'Błąd odczytu',
+        unavailable: 'Niedostępne',
+        inactive: 'Nieaktywny'
+      },
       title: 'Zasilanie',
       showConfirm: 'Potwierdzenie',
       showConfirmTip: 'Operacje zasilania wymagają dodatkowego potwierdzenia',

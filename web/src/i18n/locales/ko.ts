@@ -299,6 +299,15 @@ const ko = {
       disconnected: '마이크 연결이 해제되어 마이크 전송이 꺼졌습니다.'
     },
     power: {
+      signals: {
+        title: '연결된 컴퓨터의 전원 신호',
+        sensor: '센서',
+        connected: '연결됨',
+        disconnected: '연결 안 됨',
+        error: '읽기 오류',
+        unavailable: '사용할 수 없음',
+        inactive: '비활성'
+      },
       title: '전원',
       showConfirm: '확인',
       showConfirmTip: '전원 작업에는 추가 확인이 필요합니다',

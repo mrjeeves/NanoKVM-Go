@@ -22,6 +22,7 @@ const allowedSameAsEnglish = new Set([
   'storage.mountModeCdrom',
   'terminal.title',
   'wol.title',
+  'power.signals.sensor',
   'settings.tabs.tailscale',
   'settings.about.mdns',
   'settings.mesh.title',
