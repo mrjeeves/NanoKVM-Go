@@ -65,6 +65,8 @@ export const MobileMenuItemProvider = ({
 
 type MenuItemProps = {
   title: string;
+  tooltip?: ReactNode;
+  onTooltipOpen?: () => void;
   icon: ReactNode;
   content: ReactNode;
   className?: string;
@@ -344,6 +346,8 @@ export const MenuSubmenu = ({
 
 export const MenuItem = ({
   title,
+  tooltip,
+  onTooltipOpen,
   icon,
   content,
   className,
@@ -411,6 +415,7 @@ export const MenuItem = ({
       return;
     }
     setIsTooltipOpen(open);
+    if (open) onTooltipOpen?.();
   }
 
   const popoverPlacement = effectiveMobilePlacement
@@ -435,7 +440,8 @@ export const MenuItem = ({
 
   const trigger = (
     <Tooltip
-      title={title}
+        title={tooltip ?? title}
+        trigger={tooltip ? ['hover', 'focus'] : 'hover'}
       mouseEnterDelay={0.6}
       placement={tooltipPlacement}
       overlayClassName={effectiveMobilePopoverClassName}
@@ -444,6 +450,14 @@ export const MenuItem = ({
     >
       <div
         aria-disabled={disabled}
+        tabIndex={tooltip && !disabled ? 0 : undefined}
+        role={tooltip ? 'button' : undefined}
+        aria-label={tooltip ? title : undefined}
+        onKeyDown={tooltip && !disabled ? (event) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          event.currentTarget.click();
+        } : undefined}
         className={clsx(
           'flex h-[30px] w-[30px] items-center justify-center rounded text-neutral-300',
           disabled
