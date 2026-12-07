@@ -1,5 +1,7 @@
 #!/bin/bash
 
+. /opt/scripts/kvm-usb-identity.sh
+
 lock_storage() {
     if [ "${NANOKVM_STORAGE_LOCK_FD:-}" != 3 ]; then
         exec 3>>/run/nanokvm-storage.lock || return 1
@@ -396,7 +398,7 @@ hid_start() {
     if [ -e /boot/usb.serialnumber ]; then
         cat /boot/usb.serialnumber > strings/0x409/serialnumber
     else
-        echo '0123456789ABCDEF' > strings/0x409/serialnumber
+        managed_kvm_serial > strings/0x409/serialnumber || echo '0123456789ABCDEF' > strings/0x409/serialnumber
     fi
     if [ -e /boot/usb.manufacturer ]; then
         cat /boot/usb.manufacturer > strings/0x409/manufacturer
@@ -605,7 +607,7 @@ hid_only_start() {
     if [ -e /boot/usb.serialnumber ]; then
         cat /boot/usb.serialnumber > strings/0x409/serialnumber
     else
-        echo '0123456789ABCDEF' > strings/0x409/serialnumber
+        managed_kvm_serial > strings/0x409/serialnumber || echo '0123456789ABCDEF' > strings/0x409/serialnumber
     fi
     if [ -e /boot/usb.manufacturer ]; then
         cat /boot/usb.manufacturer > strings/0x409/manufacturer
