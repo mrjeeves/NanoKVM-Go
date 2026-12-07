@@ -25,7 +25,7 @@ func CSRFProtection() gin.HandlerFunc {
 
 func csrfProtection(policy csrfPolicy) gin.HandlerFunc {
 	return func(c *gin.Context) {
-		if !requiresCSRFCheck(c.Request.Method) || hasBearerToken(c) || !hasCookieToken(c) {
+		if !requiresCSRFCheck(c.Request.Method) || !usesBrowserCredentials(c) {
 			c.Next()
 			return
 		}
@@ -43,6 +43,15 @@ func csrfProtection(policy csrfPolicy) gin.HandlerFunc {
 		c.JSON(http.StatusForbidden, gin.H{"code": -1, "msg": "csrf validation failed", "data": nil})
 		c.Abort()
 	}
+}
+
+// Site authentication is ambient for browser requests, even without a login
+// cookie. Native clients such as CEC Support send no browser origin metadata.
+func usesBrowserCredentials(c *gin.Context) bool {
+	if MeshPeer(c.Request) != "" {
+		return !missingOrigin(c.Request) || c.GetHeader("Sec-Fetch-Site") != "" || hasCookieToken(c)
+	}
+	return !hasBearerToken(c) && hasCookieToken(c)
 }
 
 func requiresCSRFCheck(method string) bool {

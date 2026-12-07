@@ -104,7 +104,7 @@ func RegisterRoutes(r *gin.Engine, bridge *Bridge) {
 			rsp.ErrRsp(c, -1, "mesh disabled")
 			return
 		}
-		if _, tunneled := c.Request.Context().Value(meshPeerKey{}).(string); tunneled {
+		if middleware.MeshPeer(c.Request) != "" {
 			rsp.ErrRsp(c, -1, "reset is only allowed from the local network, not over the mesh")
 			return
 		}
@@ -195,9 +195,9 @@ func mayApproveSupport(c *gin.Context, bridge *Bridge) bool {
 	if bridge == nil {
 		return false
 	}
-	// CheckToken already validated the local login.
-	peer, tunneled := c.Request.Context().Value(meshPeerKey{}).(string)
-	if !tunneled {
+	peer := middleware.MeshPeer(c.Request)
+	if peer == "" {
+		// Direct requests have already passed the normal web login.
 		return true
 	}
 	return bridge.senderMayApproveSupport(peer)

@@ -1,11 +1,12 @@
 package mesh
 
 import (
-	"context"
 	"net"
 	"net/http"
 	"sync"
 	"time"
+
+	"NanoKVM-Server/middleware"
 
 	"github.com/gin-gonic/gin"
 	log "github.com/sirupsen/logrus"
@@ -90,10 +91,14 @@ func newSiteHost(engine *gin.Engine, allowedPort uint16, send func(network, peer
 
 // markRouteActive records that we accepted a site route Offer from peer, so its
 // media SiteFrames are served.
-func (h *siteHost) markRouteActive(route, network, peer string) {
+func (h *siteHost) markRouteActive(route, network, peer string) bool {
 	h.mu.Lock()
+	defer h.mu.Unlock()
+	if active, ok := h.activeRoutes[route]; ok && active.peer != peer {
+		return false
+	}
 	h.activeRoutes[route] = siteRoute{network: network, peer: peer}
-	h.mu.Unlock()
+	return true
 }
 
 // tearDownRoute closes every connection of a route and drops it from the active
@@ -273,6 +278,7 @@ func (h *siteHost) handleOpen(peer string, f SiteFrame) {
 
 	send := func(frame SiteFrame) error { return h.send(target.network, peer, frame) }
 	c := newMeshConn(f.Route, f.Conn, send)
+	c.peer = peer
 
 	h.mu.Lock()
 	if h.conns[f.Route] == nil {
@@ -311,14 +317,12 @@ func (h *siteHost) drop(route string, conn uint64) {
 }
 
 // serveHTTP runs http.Serve over a one-shot listener that yields c exactly once,
-// using a handler that records the mesh peer. The wrapped engine still checks
-// the Go web login. A WebSocket upgrade works because http's hijack returns our meshConn.
+// using the peer that opened this connection. WebSocket upgrades retain it.
 func (h *siteHost) serveHTTP(c *meshConn) {
 	defer h.drop(c.route, c.conn)
 	defer c.Close()
 
-	peer, _ := h.routePeer(c.route)
-	handler := meshAuthHandler{engine: h.engine, peer: peer}
+	handler := meshAuthHandler{engine: h.engine, peer: c.peer}
 	srv := &http.Server{
 		Handler:           handler,
 		ReadHeaderTimeout: 10 * time.Second,
@@ -332,16 +336,22 @@ func (h *siteHost) serveHTTP(c *meshConn) {
 	_ = srv.Serve(ln)
 }
 
-// meshAuthHandler marks the tunnel peer so local-only actions can reject tunneled requests.
-type meshPeerKey struct{}
-
 type meshAuthHandler struct {
 	peer   string
 	engine *gin.Engine
 }
 
 func (m meshAuthHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	r = r.WithContext(context.WithValue(r.Context(), meshPeerKey{}, m.peer))
+	if m.peer == "" {
+		http.Error(w, "missing Site peer", http.StatusUnauthorized)
+		return
+	}
+	r = middleware.WithMeshPeer(r, m.peer)
+	// The Go SPA checks this readable marker on entry. Direct web login sets
+	// the same marker separately from its HttpOnly authentication token.
+	if r.Method == http.MethodGet && (r.URL.Path == "/" || r.URL.Path == "/index.html") {
+		middleware.SetMeshBrowserSession(w, r)
+	}
 	if !acceptsGzip(r) {
 		m.engine.ServeHTTP(w, r)
 		return

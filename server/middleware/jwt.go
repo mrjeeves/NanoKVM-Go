@@ -1,6 +1,8 @@
 package middleware
 
 import (
+	"context"
+	"crypto/rand"
 	"errors"
 	"net/http"
 	"strings"
@@ -20,11 +22,42 @@ type Token struct {
 	jwt.RegisteredClaims
 }
 
+type meshPeerKey struct{}
+
+// WithMeshPeer carries the identity already admitted by the Site transport.
+func WithMeshPeer(r *http.Request, peer string) *http.Request {
+	return r.WithContext(context.WithValue(r.Context(), meshPeerKey{}, peer))
+}
+
+func MeshPeer(r *http.Request) string {
+	peer, _ := r.Context().Value(meshPeerKey{}).(string)
+	return peer
+}
+
+// MeshBrowserSession is used only to bind a second-factor challenge to the
+// browser and peer that requested it. The cookie is never a login credential.
+func MeshBrowserSession(r *http.Request) string {
+	peer := MeshPeer(r)
+	marker, err := r.Cookie("nano-kvm-auth")
+	if peer == "" || err != nil || !strings.HasPrefix(marker.Value, "mesh-") {
+		return ""
+	}
+	return "mesh:" + peer + ":" + marker.Value
+}
+
+func SetMeshBrowserSession(w http.ResponseWriter, r *http.Request) {
+	if MeshPeer(r) != "" && MeshBrowserSession(r) == "" {
+		http.SetCookie(w, &http.Cookie{
+			Name: "nano-kvm-auth", Value: "mesh-" + rand.Text(), Path: "/", SameSite: http.SameSiteStrictMode,
+		})
+	}
+}
+
 func CheckToken() gin.HandlerFunc {
 	return func(c *gin.Context) {
 		conf := getConfig()
 
-		if conf.Authentication == "disable" {
+		if conf.Authentication == "disable" || MeshPeer(c.Request) != "" {
 			c.Next()
 			return
 		}

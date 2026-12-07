@@ -20,6 +20,27 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+func TestTerminalAuthGrantIsBoundToSitePeer(t *testing.T) {
+	dir := t.TempDir()
+	now := time.Now()
+	session := func(peer, marker string) *gin.Context {
+		c, _ := gin.CreateTestContext(httptest.NewRecorder())
+		c.Request = middleware.WithMeshPeer(httptest.NewRequest(http.MethodGet, "/", nil), peer)
+		c.Request.AddCookie(&http.Cookie{Name: "nano-kvm-auth", Value: marker})
+		return c
+	}
+	requester := session("first", "mesh-browser1")
+	if err := createTerminalAuthGrant(requester, dir, now.Add(time.Minute)); err != nil {
+		t.Fatal(err)
+	}
+	if consumeTerminalAuthGrant(session("second", "mesh-browser1"), dir, now) || consumeTerminalAuthGrant(session("first", "mesh-browser2"), dir, now) {
+		t.Fatal("terminal challenge changed peer or browser")
+	}
+	if !consumeTerminalAuthGrant(requester, dir, now) {
+		t.Fatal("the requesting browser could not consume its terminal challenge")
+	}
+}
+
 func TestTerminalAuthGrantIsBoundToCurrentJWTAndConsumedOnce(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 

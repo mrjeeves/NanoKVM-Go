@@ -135,7 +135,7 @@ func TestTunnelSkipsIncompressibleAndUnwillingClients(t *testing.T) {
 			rec := httptest.NewRecorder()
 			r := httptest.NewRequest(http.MethodGet, tc.path, nil)
 			r.Header.Set("Accept-Encoding", tc.accept)
-			meshAuthHandler{engine: engine}.ServeHTTP(rec, r)
+			meshAuthHandler{engine: engine, peer: "test-peer"}.ServeHTTP(rec, r)
 
 			if got := rec.Header().Get("Content-Encoding"); got != "" {
 				t.Fatalf("Content-Encoding = %q, want the body left alone", got)

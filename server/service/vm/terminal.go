@@ -161,6 +161,10 @@ func terminalAuthSubject(ctx *gin.Context) (string, bool) {
 	if ctx == nil || ctx.Request == nil {
 		return "", false
 	}
+	if middleware.MeshPeer(ctx.Request) != "" {
+		session := middleware.MeshBrowserSession(ctx.Request)
+		return session, session != ""
+	}
 
 	username := strings.TrimSpace(ctx.GetString("username"))
 	rawToken, ok := ctx.Get("jwtToken")

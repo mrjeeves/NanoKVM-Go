@@ -356,7 +356,10 @@ func (b *Bridge) handleSiteOffer(network, from string, rc *RouteControl) {
 		b.sendRouteReject(network, from, routeID, "not this KVM's owner — claim it first")
 		return
 	}
-	b.sites.markRouteActive(routeID, network, from)
+	if !b.sites.markRouteActive(routeID, network, from) {
+		b.sendRouteReject(network, from, routeID, "site route already in use")
+		return
+	}
 	if err := b.sendControlTo(network, from, NewRouteAccept(routeID)); err != nil {
 		log.Warnf("mesh: send route Accept to %s: %s", from, err)
 	}
