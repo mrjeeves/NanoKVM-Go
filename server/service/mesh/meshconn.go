@@ -21,6 +21,7 @@ import (
 // streams ride the tunnel transparently.
 type meshConn struct {
 	route string
+	peer  string
 	conn  uint64
 
 	// send emits one outbound SiteFrame on the media channel. It returns an

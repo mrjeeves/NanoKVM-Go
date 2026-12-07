@@ -176,6 +176,9 @@ func TestSiteHostOpenAllowListAndDataRoundTrip(t *testing.T) {
 	const route = "route:peer:site->kvm:site-view:0"
 	const peer = "peer-AB12C"
 	h.markRouteActive(route, "turn-net", peer)
+	if h.markRouteActive(route, "turn-net", "other-peer") {
+		t.Fatal("an active route changed peer")
+	}
 
 	// Disallowed port → refused with a Close frame, no conn created.
 	h.handleFrame(peer, NewSiteOpen(route, 0, 1, 8080))

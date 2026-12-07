@@ -6,6 +6,7 @@ import (
 	"strings"
 	"time"
 
+	"NanoKVM-Server/middleware"
 	"NanoKVM-Server/proto"
 
 	"github.com/gin-gonic/gin"
@@ -28,6 +29,12 @@ func bindSensitiveRequest(c *gin.Context, req interface{}) error {
 }
 
 func sensitiveOperationSessionKey(c *gin.Context) string {
+	if session := middleware.MeshBrowserSession(c.Request); session != "" {
+		return hashAuthRateLimitKey(session)
+	}
+	if peer := middleware.MeshPeer(c.Request); peer != "" {
+		return hashAuthRateLimitKey("mesh:" + peer)
+	}
 	token := strings.TrimSpace(authTokenFromRequest(c))
 	if token != "" {
 		return hashAuthRateLimitKey("token:" + token)
