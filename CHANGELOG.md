@@ -2,6 +2,11 @@
 
 Notable changes to CEC KVM Go and its upstream NanoKVM-Go base.
 
+## CEC KVM Go 0.1.3 - 2026-12-07
+
+- Open the Go web console through an authorized AllMyStuff Site using the mesh identity. Direct browser visits continue to use the regular KVM login.
+- Let CECSupport show an owned Go's support number and approve requests. Temporary technicians cannot grant additional access.
+
 ## CEC KVM Go 0.1.2 - 2026-12-06
 
 - Detect host power using HDMI, USB, and the optional physical sensor. Any active input can report the host as powered.
