@@ -2,6 +2,11 @@
 
 Notable changes to CEC KVM Go and its upstream NanoKVM-Go base.
 
+## CEC KVM Go 0.1.4 - 2026-12-07
+
+- Give each Go a persistent USB serial in normal and HID-only mode. Keep any custom USB serial configured on the appliance.
+- Let compatible CECSupport and AllMyStuff builds offer to move an assigned Go when another computer in the same fleet detects it over USB. Confirming a move checks that the previous assignment still matches.
+
 ## CEC KVM Go 0.1.3 - 2026-12-07
 
 - Open the Go web console through an authorized AllMyStuff Site using the mesh identity. Direct browser visits continue to use the regular KVM login.
