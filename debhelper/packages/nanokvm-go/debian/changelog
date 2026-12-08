@@ -1,3 +1,10 @@
+nanokvm-go (0.1.4) unstable; urgency=medium
+
+  * Advertise the active managed USB identity to AllMyStuff.
+  * Verify the previous host before applying a fleet-authorized move.
+
+ -- Chris Paul <cpjeeves@gmail.com>  Mon, 07 Dec 2026 18:17:14 -06:00
+
 nanokvm-go (0.1.3) unstable; urgency=medium
 
   * Authenticate authorized AllMyStuff Site connections to the web console.
