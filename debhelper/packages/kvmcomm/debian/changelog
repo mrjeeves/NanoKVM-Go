@@ -1,3 +1,9 @@
+kvmcomm (0.1.5) unstable; urgency=medium
+
+  * Keep the companion package in sync with the 0.1.5 app release.
+
+ -- Chris Paul <cpjeeves@gmail.com>  Wed, 09 Dec 2026 10:21:43 -06:00
+
 kvmcomm (0.1.4) unstable; urgency=medium
 
   * Give the USB gadget a persistent serial in normal and HID-only mode.

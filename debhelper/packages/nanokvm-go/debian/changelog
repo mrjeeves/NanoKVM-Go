@@ -1,3 +1,11 @@
+nanokvm-go (0.1.5) unstable; urgency=medium
+
+  * Present remote ISO and raw USB media through AllMyStuff.
+  * Fetch media ranges on demand and cache reads on the appliance.
+  * Prefer a secure direct LAN connection with AllMyStuff Sites fallback.
+
+ -- Chris Paul <cpjeeves@gmail.com>  Wed, 09 Dec 2026 10:21:43 -06:00
+
 nanokvm-go (0.1.4) unstable; urgency=medium
 
   * Advertise the active managed USB identity to AllMyStuff.
