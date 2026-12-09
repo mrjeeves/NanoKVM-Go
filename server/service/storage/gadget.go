@@ -116,6 +116,10 @@ func withMediaHID(fn func() error) error {
 }
 
 func (s *Service) attachMedium(backing string, cdrom, ro, force bool) error {
+	return s.attachMedia(backing, cdrom, ro, force, false)
+}
+
+func (s *Service) attachMedia(backing string, cdrom, ro, force, remote bool) error {
 	ro = ro || cdrom
 	return mutateMedia(func(lock *storageguard.Lock) error {
 		status, err := readDiskStatus()
@@ -138,30 +142,14 @@ func (s *Service) attachMedium(backing string, cdrom, ro, force bool) error {
 		// the target's current medium. A shared disk needs its read-only loop
 		// mount refreshed before checking a file the host just copied there.
 		if backing != partitionDevice {
-			if status.State == diskStatePartition {
+			if status.State == diskStatePartition && !remote {
 				if err := runStorageMount("refresh-readonly", lock); err != nil {
 					return err
 				}
 			}
-			canonical, err := utils.CanonicalMediaPath(backing)
+			canonical, err := validatedMediaBacking(backing, cdrom, remote)
 			if err != nil {
 				return err
-			}
-			info, err := os.Lstat(canonical)
-			if err != nil {
-				return err
-			}
-			if !info.Mode().IsRegular() {
-				return utils.ErrInvalidMediaID
-			}
-			if cdrom {
-				kind, err := diskfs.Detect(canonical)
-				if err != nil {
-					return err
-				}
-				if !kind.Optical() {
-					return errNotOptical
-				}
 			}
 			backing = canonical
 		}
@@ -196,24 +184,12 @@ func (s *Service) attachMedium(backing string, cdrom, ro, force bool) error {
 				return err
 			}
 			fail := func(err error) error { rollbackImageMount(lock); return err }
-			canonical, err := utils.CanonicalMediaPath(backing)
-			if err != nil {
-				return fail(err)
-			}
-			info, err := os.Lstat(canonical)
-			if err != nil {
-				return fail(err)
-			}
-			if !info.Mode().IsRegular() {
-				return fail(utils.ErrInvalidMediaID)
-			}
-			if cdrom {
-				kind, err := diskfs.Detect(canonical)
+			canonical := backing
+			if !remote {
+				var err error
+				canonical, err = validatedMediaBacking(backing, cdrom, false)
 				if err != nil {
 					return fail(err)
-				}
-				if !kind.Optical() {
-					return fail(errNotOptical)
 				}
 			}
 			if err := os.WriteFile(cdromFlag, []byte(boolAttr(cdrom)), 0o666); err != nil {
@@ -234,11 +210,57 @@ func (s *Service) attachMedium(backing string, cdrom, ro, force bool) error {
 	})
 }
 
+func validatedMediaBacking(backing string, cdrom, remote bool) (string, error) {
+	canonical := backing
+	if remote {
+		if !isRemoteBacking(backing) {
+			return "", utils.ErrInvalidMediaID
+		}
+	} else {
+		var err error
+		canonical, err = utils.CanonicalMediaPath(backing)
+		if err != nil {
+			return "", err
+		}
+	}
+	info, err := os.Lstat(canonical)
+	if err != nil {
+		return "", err
+	}
+	if !info.Mode().IsRegular() {
+		return "", utils.ErrInvalidMediaID
+	}
+	if cdrom {
+		kind, err := diskfs.Detect(canonical)
+		if err != nil {
+			return "", err
+		}
+		if !kind.Optical() {
+			return "", errNotOptical
+		}
+	}
+	return canonical, nil
+}
+
+func (s *Service) detachRemoteBacking(backing string, force bool) error {
+	if !isRemoteBacking(backing) {
+		return nil
+	}
+	return s.detachMedia(backing, force)
+}
+
 func (s *Service) detachMedium(force bool) error {
+	return s.detachMedia("", force)
+}
+
+func (s *Service) detachMedia(expected string, force bool) error {
 	return mutateMedia(func(lock *storageguard.Lock) error {
 		status, err := readDiskStatus()
 		if err != nil {
 			return err
+		}
+		if expected != "" && status.Backing != expected {
+			return nil
 		}
 		if status.State == diskStateNone {
 			return runStorageMount("local", lock)

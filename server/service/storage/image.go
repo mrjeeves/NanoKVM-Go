@@ -108,6 +108,7 @@ func (s *Service) MountImage(c *gin.Context) {
 		return
 	}
 
+	defer s.remote.localOperation()()
 	hid.LockUsbGadgetMutation()
 	defer hid.UnlockUsbGadgetMutation()
 	storageLock, err := storageguard.Exclusive()

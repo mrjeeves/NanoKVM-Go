@@ -120,6 +120,7 @@ func (s *Service) MountMedia(c *gin.Context) {
 		}
 		backing = filepath.Join(mediaDirectory, req.Rel)
 	}
+	defer s.remote.localOperation()()
 	readOnly := req.ReadOnly == nil || *req.ReadOnly
 	if err := s.attachMedium(backing, req.Cdrom, readOnly, req.Force); err != nil {
 		respondError(c, err)
@@ -137,6 +138,7 @@ func (s *Service) EjectMedia(c *gin.Context) {
 			return
 		}
 	}
+	defer s.remote.localOperation()()
 	if err := s.detachMedium(req.Force); err != nil {
 		respondError(c, err)
 		return

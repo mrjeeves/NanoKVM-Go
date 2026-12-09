@@ -23,6 +23,7 @@ type Token struct {
 }
 
 type meshPeerKey struct{}
+type meshRouteCheckKey struct{}
 
 // WithMeshPeer carries the identity already admitted by the Site transport.
 func WithMeshPeer(r *http.Request, peer string) *http.Request {
@@ -32,6 +33,17 @@ func WithMeshPeer(r *http.Request, peer string) *http.Request {
 func MeshPeer(r *http.Request) string {
 	peer, _ := r.Context().Value(meshPeerKey{}).(string)
 	return peer
+}
+
+// WithMeshRouteCheck carries a check for the Site route that authorized an
+// operation that may outlive its original HTTP request.
+func WithMeshRouteCheck(r *http.Request, active func() bool) *http.Request {
+	return r.WithContext(context.WithValue(r.Context(), meshRouteCheckKey{}, active))
+}
+
+func MeshRouteCheck(r *http.Request) func() bool {
+	active, _ := r.Context().Value(meshRouteCheckKey{}).(func() bool)
+	return active
 }
 
 // MeshBrowserSession is used only to bind a second-factor challenge to the

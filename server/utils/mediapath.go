@@ -17,6 +17,9 @@ import (
 // exposes this same directory; migration does not relocate existing media.
 const MediaDirectory = "/data"
 
+// VirtualMediaMetadata records the running remote media session for mesh presence.
+const VirtualMediaMetadata = "/run/allmystuff-virtual-media.json"
+
 // maxNameLength is the FAT/exFAT limit in UTF-16 code units; counting runes is
 // the closest practical approximation on the Go side.
 const maxNameLength = 255

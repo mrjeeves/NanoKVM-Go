@@ -322,7 +322,10 @@ func (h *siteHost) serveHTTP(c *meshConn) {
 	defer h.drop(c.route, c.conn)
 	defer c.Close()
 
-	handler := meshAuthHandler{engine: h.engine, peer: c.peer}
+	handler := meshAuthHandler{engine: h.engine, peer: c.peer, routeActive: func() bool {
+		route, active := h.routeTarget(c.route)
+		return active && route.peer == c.peer
+	}}
 	srv := &http.Server{
 		Handler:           handler,
 		ReadHeaderTimeout: 10 * time.Second,
@@ -337,8 +340,9 @@ func (h *siteHost) serveHTTP(c *meshConn) {
 }
 
 type meshAuthHandler struct {
-	peer   string
-	engine *gin.Engine
+	peer        string
+	engine      *gin.Engine
+	routeActive func() bool
 }
 
 func (m meshAuthHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -347,6 +351,9 @@ func (m meshAuthHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	r = middleware.WithMeshPeer(r, m.peer)
+	if m.routeActive != nil {
+		r = middleware.WithMeshRouteCheck(r, m.routeActive)
+	}
 	// The Go SPA checks this readable marker on entry. Direct web login sets
 	// the same marker separately from its HttpOnly authentication token.
 	if r.Method == http.MethodGet && (r.URL.Path == "/" || r.URL.Path == "/index.html") {

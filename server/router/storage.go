@@ -11,6 +11,14 @@ func storageRouter(r *gin.Engine) {
 	service := storage.NewService()
 	api := r.Group("/api").Use(middleware.CheckToken())
 
+	api.GET("/storage/remote-media/enabled", service.RemoteMediaEnabled)
+	api.GET("/storage/remote-media", service.RemoteMedia)
+	api.POST("/storage/remote-media/direct", service.RemoteMediaDirect)
+	api.POST("/storage/remote-media/session", service.RemoteMediaPollOpen)
+	api.GET("/storage/remote-media/session/next", service.RemoteMediaPollNext)
+	api.POST("/storage/remote-media/session/reply", service.RemoteMediaPollReply)
+	api.DELETE("/storage/remote-media/session", service.RemoteMediaPollClose)
+
 	api.GET("/storage/media", service.GetMedia)
 	api.GET("/storage/media/state", service.GetMediaState)
 	api.GET("/storage/media/status", service.GetMediaStatus)

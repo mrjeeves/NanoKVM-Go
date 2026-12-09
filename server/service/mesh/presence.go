@@ -9,12 +9,11 @@ import (
 	"strings"
 
 	"NanoKVM-Server/config"
+	"NanoKVM-Server/utils"
 )
 
-const virtualMediaMetadata = "/data/.allmystuff-virtual-media.json"
-
 func readVirtualMedia() *VirtualMediaAdvert {
-	data, err := os.ReadFile(virtualMediaMetadata)
+	data, err := os.ReadFile(utils.VirtualMediaMetadata)
 	if err != nil {
 		return nil
 	}
