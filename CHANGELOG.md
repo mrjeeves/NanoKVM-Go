@@ -2,6 +2,12 @@
 
 Notable changes to CEC KVM Go and its upstream NanoKVM-Go base.
 
+## CEC KVM Go 0.1.5 - 2026-12-09
+
+- Present an ISO, disk image, or physical USB drive from AllMyStuff to the attached computer as read-only USB media. The Go fetches the parts the computer reads, so it can mount an image before the full file transfers.
+- Use an authenticated direct connection when the AllMyStuff source can reach the Go on the local network. Transfers can fall back to AllMyStuff Sites. USB networking (NCM) is optional.
+- Remote media on the Go requires an AllMyStuff build with the advertised Site port fix ([AllMyStuff #359](https://github.com/mrjeeves/AllMyStuff/pull/359)).
+
 ## CEC KVM Go 0.1.4 - 2026-12-07
 
 - Give each Go a persistent USB serial in normal and HID-only mode. Keep any custom USB serial configured on the appliance.
