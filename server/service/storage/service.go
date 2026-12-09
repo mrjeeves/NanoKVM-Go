@@ -10,6 +10,7 @@ import (
 )
 
 type Service struct {
+	remote       remoteMediaManager
 	lastDownload proto.StatusImageRsp
 	jobMutex     sync.Mutex
 	jobState     jobState
@@ -97,7 +98,9 @@ func (operation *imageDownloadOperation) waitUntilResumed() error {
 
 func NewService() *Service {
 	_ = os.Remove(sentinelPath)
-	return &Service{jobState: jobStateIdle}
+	s := &Service{jobState: jobStateIdle}
+	recoverUSBAtStartup(s)
+	return s
 }
 
 func (s *Service) beginImageDownload(lease *downloadLease) (*imageDownloadOperation, error) {
