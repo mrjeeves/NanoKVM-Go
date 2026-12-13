@@ -2,6 +2,10 @@
 
 Notable changes to CEC KVM Go and its upstream NanoKVM-Go base.
 
+## CEC KVM Go 0.1.6 - 2026-12-13
+
+- Keep claimed Go devices grouped with the same fleet in compatible AllMyStuff builds after a fleet rename or a change of claiming device. AllMyStuff can distinguish fleets that share a name. [AllMyStuff #365](https://github.com/mrjeeves/AllMyStuff/pull/365)
+
 ## CEC KVM Go 0.1.5 - 2026-12-09
 
 - Present an ISO, disk image, or physical USB drive from AllMyStuff to the attached computer as read-only USB media. The Go fetches the parts the computer reads, so it can mount an image before the full file transfers.
