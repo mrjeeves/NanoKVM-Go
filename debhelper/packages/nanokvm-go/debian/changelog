@@ -1,3 +1,9 @@
+nanokvm-go (0.1.7) unstable; urgency=medium
+
+  * Release the paired application for the MyOwnMesh 0.4.0 update.
+
+ -- Chris Paul <cpjeeves@gmail.com>  Sun, 13 Dec 2026 17:03:43 -0600
+
 nanokvm-go (0.1.6) unstable; urgency=medium
 
   * Advertise a stable fleet identifier for AllMyStuff device grouping.
