@@ -1,3 +1,9 @@
+nanokvm-go (0.1.6) unstable; urgency=medium
+
+  * Advertise a stable fleet identifier for AllMyStuff device grouping.
+
+ -- Chris Paul <cpjeeves@gmail.com>  Sun, 13 Dec 2026 08:56:27 -0600
+
 nanokvm-go (0.1.5) unstable; urgency=medium
 
   * Present remote ISO and raw USB media through AllMyStuff.
