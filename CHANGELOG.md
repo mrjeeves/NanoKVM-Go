@@ -2,6 +2,11 @@
 
 Notable changes to CEC KVM Go and its upstream NanoKVM-Go base.
 
+## CEC KVM Go 0.1.7 - 2026-12-13
+
+- Bundle MyOwnMesh 0.4.0. Mesh data channels negotiate hybrid post-quantum TLS with upgraded AllMyStuff peers and use classical DTLS with older peers by default.
+- Include MyOwnMesh fixes for reconnecting peers and handling congestion on reliable queues. KVM video continues to use its separate encrypted media track.
+
 ## CEC KVM Go 0.1.6 - 2026-12-13
 
 - Keep claimed Go devices grouped with the same fleet in compatible AllMyStuff builds after a fleet rename or a change of claiming device. AllMyStuff can distinguish fleets that share a name. [AllMyStuff #365](https://github.com/mrjeeves/AllMyStuff/pull/365)
