@@ -2,6 +2,10 @@
 
 Notable changes to CEC KVM Go and its upstream NanoKVM-Go base.
 
+## CEC KVM Go 0.1.8 - 2026-12-13
+
+- Bundle MyOwnMesh 0.4.1 to slow retries and suppress repeated error logs when an mDNS socket fails. Pending discovery queries now stop when the server closes.
+
 ## CEC KVM Go 0.1.7 - 2026-12-13
 
 - Bundle MyOwnMesh 0.4.0. Mesh data channels negotiate hybrid post-quantum TLS with upgraded AllMyStuff peers and use classical DTLS with older peers by default.
