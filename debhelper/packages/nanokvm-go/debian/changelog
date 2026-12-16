@@ -1,3 +1,9 @@
+nanokvm-go (0.1.9) unstable; urgency=medium
+
+  * Release the paired application for the MyOwnMesh 0.4.2 update.
+
+ -- Chris Paul <cpjeeves@gmail.com>  Tue, 15 Dec 2026 19:36:12 -0600
+
 nanokvm-go (0.1.8) unstable; urgency=medium
 
   * Release the paired application for the MyOwnMesh 0.4.1 update.
