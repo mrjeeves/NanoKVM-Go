@@ -347,11 +347,16 @@ func (b *Bridge) evictTech(key string) {
 		// leave the device rejecting display offers until it was rebooted.
 		b.freeLaneLocked(stopDisplay.lane)
 	}
-	if b.inputPeer != "" && pubkeyPart(b.inputPeer) == key {
-		b.inputRoute = ""
-		b.inputPeer = ""
-	}
 	b.mu.Unlock()
+	// Serialize HID release with key delivery and route replacement.
+	b.inputMu.Lock()
+	b.mu.Lock()
+	release := b.inputPeer != "" && pubkeyPart(b.inputPeer) == key
+	b.mu.Unlock()
+	if release {
+		b.releaseInputRoute("")
+	}
+	b.inputMu.Unlock()
 	if stopDisplay != nil {
 		close(stopDisplay.cancel)
 	}
