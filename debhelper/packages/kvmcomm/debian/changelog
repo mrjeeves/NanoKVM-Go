@@ -1,3 +1,9 @@
+kvmcomm (0.1.10) unstable; urgency=medium
+
+  * Ship the paired communication package for managed KVM sessions.
+
+ -- Chris Paul <cpjeeves@gmail.com>  Thu, 17 Dec 2026 17:42:34 -0600
+
 kvmcomm (0.1.9) unstable; urgency=medium
 
   * Bundle the MyOwnMesh 0.4.2 ARMv7 daemon.

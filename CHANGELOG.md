@@ -2,6 +2,12 @@
 
 Notable changes to CEC KVM Go and its upstream NanoKVM-Go base.
 
+## CEC KVM Go 0.1.10 - 2026-12-17
+
+- Approved AllMyStuff managers can now reach the Go while its attached computer is powered off. With a compatible AllMyStuff build, open the KVM from the managed fleet to use power controls, watch startup, send keyboard and mouse input, or insert remote media.
+- Keep the Go and the fleet bridge hosts online. If the attached computer hosts a bridge, move that bridge to another eligible computer before shutting it down.
+- Temporary manager and support sessions are limited to console operations. Appliance settings and support approvals require separate authority. The Go rechecks fleet roles on renewal and expires manager access after 55 seconds without a renewal.
+
 ## CEC KVM Go 0.1.9 - 2026-12-15
 
 - Bundle MyOwnMesh 0.4.2 to help peers recover missing signed fleet membership changes when duplicate entries obscure the differences.
