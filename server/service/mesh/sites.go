@@ -36,6 +36,7 @@ type siteHost struct {
 	// engine over the meshConn); overridable in tests that exercise only the
 	// demux without driving HTTP.
 	serveConn func(*meshConn)
+	authorize func(string, *http.Request) bool
 
 	mu sync.Mutex
 	// conns is keyed by route then conn id.
@@ -322,7 +323,7 @@ func (h *siteHost) serveHTTP(c *meshConn) {
 	defer h.drop(c.route, c.conn)
 	defer c.Close()
 
-	handler := meshAuthHandler{engine: h.engine, peer: c.peer, routeActive: func() bool {
+	handler := meshAuthHandler{engine: h.engine, authorize: h.authorize, peer: c.peer, routeActive: func() bool {
 		route, active := h.routeTarget(c.route)
 		return active && route.peer == c.peer
 	}}
@@ -340,12 +341,17 @@ func (h *siteHost) serveHTTP(c *meshConn) {
 }
 
 type meshAuthHandler struct {
+	authorize   func(string, *http.Request) bool
 	peer        string
 	engine      *gin.Engine
 	routeActive func() bool
 }
 
 func (m meshAuthHandler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+	if m.authorize != nil && (m.routeActive == nil || !m.routeActive() || !m.authorize(m.peer, r)) {
+		http.Error(w, "This operation requires device administration.", http.StatusForbidden)
+		return
+	}
 	if m.peer == "" {
 		http.Error(w, "missing Site peer", http.StatusUnauthorized)
 		return
