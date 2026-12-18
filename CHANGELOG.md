@@ -2,6 +2,11 @@
 
 Notable changes to CEC KVM Go and its upstream NanoKVM-Go base.
 
+## CEC KVM Go 0.1.11 - 2026-12-18
+
+- MyOwnMesh 0.4.5 closes TCP and TLS relay connections when a session ends and fixes interrupted reads during two-way traffic. This helps the Go reconnect after a network change.
+- AllMyStuff now identifies the board as NanoKVM-Go and keeps appliance storage out of Fleetfiles.
+
 ## CEC KVM Go 0.1.10 - 2026-12-17
 
 - Approved AllMyStuff managers can now reach the Go while its attached computer is powered off. With a compatible AllMyStuff build, open the KVM from the managed fleet to use power controls, watch startup, send keyboard and mouse input, or insert remote media.
