@@ -2,6 +2,11 @@
 
 Notable changes to CEC KVM Go and its upstream NanoKVM-Go base.
 
+## CEC KVM Go 0.1.12 - 2026-12-18
+
+- MyOwnMesh 0.4.6 lets several meshes use one connection to an upgraded venue. Older venues keep a separate connection per mesh.
+- When a device stops answering, the Go limits retries and can reconnect as soon as the device announces itself again.
+
 ## CEC KVM Go 0.1.11 - 2026-12-18
 
 - MyOwnMesh 0.4.5 closes TCP and TLS relay connections when a session ends and fixes interrupted reads during two-way traffic. This helps the Go reconnect after a network change.
