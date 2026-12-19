@@ -2,6 +2,10 @@
 
 Notable changes to CEC KVM Go and its upstream NanoKVM-Go base.
 
+## CEC KVM Go 0.1.13 - 2026-12-18
+
+- MyOwnMesh 0.4.7 uses fewer sockets when finding a route to a viewer. It also releases relay sockets when their connections close.
+
 ## CEC KVM Go 0.1.12 - 2026-12-18
 
 - MyOwnMesh 0.4.6 lets several meshes use one connection to an upgraded venue. Older venues keep a separate connection per mesh.
