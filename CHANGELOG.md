@@ -2,6 +2,10 @@
 
 Notable changes to CEC KVM Go and its upstream NanoKVM-Go base.
 
+## CEC KVM Go 0.1.15 - 2026-12-20
+
+- MyOwnMesh 0.4.10 and AllMyStuff 0.5.17 compatibility. A claimed Go now follows fleet venue changes, loads the venue's STUN and TURN servers for the web viewer and keeps power updates working on standby links.
+
 ## CEC KVM Go 0.1.14 - 2026-12-19
 
 - MyOwnMesh 0.4.8 answers new and returning viewers while avoiding repeated replies to routine presence updates.
@@ -63,7 +67,7 @@ Notable changes to CEC KVM Go and its upstream NanoKVM-Go base.
 
 - Detect host power using HDMI, USB, and the optional physical sensor. Any active input can report the host as powered.
 - Send the current power state and subsequent changes to authorized AllMyStuff peers.
-- Show the state of each input in the web console’s Power menu on hover or keyboard focus.
+- Show the state of each input in the web consoleâ€™s Power menu on hover or keyboard focus.
 
 ## CEC KVM Go 0.1.1 - 2026-12-03
 
