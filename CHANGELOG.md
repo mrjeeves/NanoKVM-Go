@@ -67,7 +67,7 @@ Notable changes to CEC KVM Go and its upstream NanoKVM-Go base.
 
 - Detect host power using HDMI, USB, and the optional physical sensor. Any active input can report the host as powered.
 - Send the current power state and subsequent changes to authorized AllMyStuff peers.
-- Show the state of each input in the web consoleâ€™s Power menu on hover or keyboard focus.
+- Show the state of each input in the web console’s Power menu on hover or keyboard focus.
 
 ## CEC KVM Go 0.1.1 - 2026-12-03
 
