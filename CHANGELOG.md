@@ -2,6 +2,10 @@
 
 Notable changes to CEC KVM Go and its upstream NanoKVM-Go base.
 
+## CEC KVM Go 0.1.15 - 2026-12-20
+
+- MyOwnMesh 0.4.10 and AllMyStuff 0.5.17 compatibility. A claimed Go now follows fleet venue changes, loads the venue's STUN and TURN servers for the web viewer and keeps power updates working on standby links.
+
 ## CEC KVM Go 0.1.14 - 2026-12-19
 
 - MyOwnMesh 0.4.8 answers new and returning viewers while avoiding repeated replies to routine presence updates.
