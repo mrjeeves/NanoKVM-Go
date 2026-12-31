@@ -2,6 +2,10 @@
 
 Notable changes to CEC KVM Go and its upstream NanoKVM-Go base.
 
+## CEC KVM Go 0.1.17 - 2026-12-31
+
+- Bundle MyOwnMesh 0.4.13 to reconcile fleet changes after reconnecting. Check the bridge against AllMyStuff 0.6.27.
+
 ## CEC KVM Go 0.1.16 - 2026-12-25
 
 - Bundle MyOwnMesh 0.4.12 for more reliable connections to AllMyStuff 0.6.11. The daemon can use relay hints to select routes and retry lost replies.

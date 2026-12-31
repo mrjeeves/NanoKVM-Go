@@ -1,3 +1,9 @@
+kvmcomm (0.1.17) unstable; urgency=medium
+
+  * Bundle MyOwnMesh 0.4.13 for fleet membership reconciliation.
+
+ -- Chris Paul <cpjeeves@gmail.com>  Thu, 31 Dec 2026 06:27:27 -0600
+
 kvmcomm (0.1.16) unstable; urgency=medium
 
   * Bundle MyOwnMesh 0.4.12 for connection recovery and route selection with AMS 0.6.11.
